@@ -1,5 +1,7 @@
 # HLS PRO art
 
+Gallery with every picture: https://claude.ai/artifact/Ebavu7PJZNHU1p7FaT56Eg (private to the owner until shared).
+
 Every object in the game is a 3D model built in code and rendered from straight above in Blender. Nothing is traced or taken from another game.
 
 ## Make the pictures

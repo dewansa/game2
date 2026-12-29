@@ -45,7 +45,7 @@ def helipad(x,y,z,r=6):
 @C_('c04','Hospital','You wake up here at zero health',50,42)
 def f():
     walk(0,3,46,30); flat(-8,8,26,16,18,WH(),par=.7,cop='#cfcfca'); flat(12,4,16,24,12,WH(),par=.7,cop='#cfcfca'); flat(-8,-5,20,10,5,GR(),par=.4,cop='#cfcfca'); helipad(-12,8,18,6); roofstuff(-1,8,8,12,18,2); roofstuff(12,6,14,16,12,3,4); 
-    for r in(0,90): box(12,-3.8,12.02+r*1e-4,1.7,5,.05,mat('#c01818',.6),0,rot=r)
+    for r in(0,90): box(12,-3.8,12.02+r*1e-4,1.7,5,.05,mat('#1a8a4c',.6),0,rot=r)
     box(-8,-11,3.6,8,4,.5,mat('#c01818',.4),.05); sign('EMERGENCY',-8,-11,4.1,1.15,'#f4f4f0'); lines(8,-16.5,11); 
     with at(-3,-16,0): S['v58']['fn']()
     cars([('v16',4,-16.4,0),('v30',14.5,-16.6,0),('v21',9.2,-16.4,180)])
@@ -57,7 +57,7 @@ def f():
     with at(7.8,-11): S['v39']['fn']()
 @C_('c06','Fire station','',34,32)
 def f():
-    walk(0,5,30,18); b=tex('red_brick_03',1); flat(-3,5,18,15,7,BT(),wall=b,par=.6,cop='#b0aca2'); flat(10,5,8,12,4.4,WH(),wall=b,par=.4,cop='#b0aca2'); box(-10,10.5,7,4,4,6,b,.02); plane(-10,10.5,13.01,4,4,BT()); roofstuff(-1,7,12,8,7,2); ac(10,7,4.4,1.4,2); sign('FIRE STATION',-3,-1,7,1.35,'#b01418'); slab(-3,-8.5,17,12,tex('concrete_floor_worn_001',2.5),.03)
+    walk(0,5,30,18); b=tex('red_brick_03',1); flat(-3,5,18,15,7,BT(),wall=b,par=.6,cop='#b0aca2'); flat(10,5,8,12,4.4,WH(),wall=b,par=.4,cop='#b0aca2'); box(-10,10.5,7,4,4,6,b,.02); plane(-10,10.5,13.01,4,4,BT()); roofstuff(-1,7,12,8,7,2); ac(10,7,4.4,1.4,2); sign('FIRE STATION',-3,-1,7,1.35,'#f0e8dc'); slab(-3,-8.5,17,12,tex('concrete_floor_worn_001',2.5),.03)
     with at(-6.4,-9,180): S['v59']['fn']()
     [plane(x,-4.2,.04,.2,3,mat('#d8b020',.7)) for x in(-11,-3,5)]
 @C_('c07','El Capitan Bank','',26,26,'pave')
@@ -78,7 +78,7 @@ def f():
     with at(0,0,0,.18): cars([('v05',-10.5,-9,25),('v08',0,-9,0),('v09',10.5,-9,-25)])
 @C_('c11','Furnitri furniture store','',40,30)
 def f():
-    walk(0,4,36,20); flat(0,5,34,17,9,WH(),wall=mat('#d8a818',.5),par=.7,cop='#d8a818'); roofstuff(4,7,22,10,9,4,3); [skyl(-12+i*4,0,9,1.2,1.8) for i in range(3)]; box(-9,-4.6,5,10,3,.5,mat('#16406e',.4),.05); sign('Furnitri',-9,-4.6,5.5,1.7,'#e8c020'); lot(13,-10.6,0,[(2,'v33',0),(5,'v28',0),(9,'v24',180)])
+    walk(0,4,36,20); flat(0,5,34,17,9,WH(),wall=mat('#55705f',.5),par=.7,cop='#55705f'); roofstuff(4,7,22,10,9,4,3); [skyl(-12+i*4,0,9,1.2,1.8) for i in range(3)]; box(-9,-4.6,5,10,3,.5,mat('#45604f',.4),.05); sign('Furnitri',-9,-4.6,5.5,1.7,'#f0ece0'); lot(13,-10.6,0,[(2,'v33',0),(5,'v28',0),(9,'v24',180)])
 @C_('c12','PetGo shelter','',26,24,'lawn')
 def f():
     m=tex('grey_roof_01',1,tint='#a8b8a8',bright=1.4); hip(-2,3,15,9,3.4,2,m); gable(3.4,-1.8,4.4,5,3.3,1.3,m,rot=90); [skyl(x,.6,4.2,1,.8) for x in(-6,-3)]; front(3.4,-11,-4.6,1.8); 
@@ -99,7 +99,7 @@ def f():
 @C_('c15','School','',46,36,'lawn')
 def f():
     b=tex('red_brick_03',1); flat(0,9,38,10,7.5,WH(),wall=b,par=.5,cop='#b5b0a5'); flat(-14,-3,10,14,7.5,WH(),wall=b,par=.5,cop='#b5b0a5'); flat(12,-2,14,12,9.5,WH(),wall=b,par=.5,cop='#b5b0a5'); roofstuff(0,9,30,6,7.5,4); roofstuff(-14,-4,6,10,7.5,2); roofstuff(12,-2,10,8,9.5,2,5); slab(-1.4,-2.5,14,12,tex('brick_pavement_02',1.3),.05); slab(-1.4,-13,3,9,tex('concrete_pavement',1.4)); slab(12,-13.4,13,7.2,tex('asphalt_02',1.4),.03); 
-    w=mat('#dcdcd6',.7); [tube([[5.8,y,.05],[18.2,y,.05]],.03,w) for y in(-16.6,-10.2)]; [tube([[x,-16.6,.05],[x,-10.2,.05]],.03,w) for x in(5.8,12,18.2)]; ring(12,-13.4,.05,1.3,.03,w); [bush(x,-4.4 if i%2 else -1,.8) for i,x in enumerate((-6,3.4))]; sign('EL CAPITAN SCHOOL',-1,7.6,7.5,1.5,'#6a3024')
+    w=mat('#dcdcd6',.7); [tube([[5.8,y,.05],[18.2,y,.05]],.03,w) for y in(-16.6,-10.2)]; [tube([[x,-16.6,.05],[x,-10.2,.05]],.03,w) for x in(5.8,12,18.2)]; ring(12,-13.4,.05,1.3,.03,w); [bush(x,-4.4 if i%2 else -1,.8) for i,x in enumerate((-6,3.4))]; sign('EL CAPITAN SCHOOL',-1,6.0,7.5,1.5,'#6a3024')
 @C_('c16','Motel','',38,30)
 def f():
     m=tex('grey_roof_01',1,tint='#a88878',bright=1.4); k=dict(capm=mat('#5a4a42',.8)); hip(0,9.5,34,7.4,5.6,1.4,m,**k); hip(-13.4,-.5,7.4,18,5.6,1.4,m,**k); pool(2,1,8,4.4); [lounger(-1+i*1.2,-3,180) for i in range(6)]; slab(9.4,1,.1,.1,mat('#fff')) if 0 else None; box(12.6,-7,0,5,5,3.6,tex('white_stucco',1),.02); plane(12.6,-7,3.61,5.2,5.2,BT()); sign('MOTEL',12.6,-7,3.62,1.15,'#d83a5a'); lines(-3.6,-11,8); cars([('v25',-7.4,-11,0),('v31',.4,-11,0)])

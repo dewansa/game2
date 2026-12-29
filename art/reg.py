@@ -19,7 +19,7 @@ def water(c='#0b3a44',c2='#0d5560',s=1,rough=.04,strength=.35,deep=True):
     b.inputs['Roughness'].default_value=rough; return m
 G={'lot':lambda:blend('asphalt_04','asphalt_02',1.6,1.6,.12,.42,.75,ba=.62),'asphalt':lambda:tex('asphalt_02'),'newroad':lambda:tex('clean_asphalt',bright=.8),'concrete':lambda:tex('concrete_floor_worn_001',2),'pave':lambda:tex('concrete_pavement'),
  'grass':lambda:blend('Grass004','Grass001',1,1,.3),'lawn':lambda:blend('Grass001','Grass004',1.2,1.2,.22,.42,.62,ba=1.25,bb=.95),'dirt':lambda:tex('dirt_floor',1.5),'sand':lambda:blend('Ground080','Ground054',1.4,1.4,.3),'gravel':lambda:tex('gravel_floor'),
- 'drygrass':lambda:blend('withered_grass','Grass004',1.2,1.2,.3,.45,.7,ta='#d8c890',tb='#e8d890'),'wood':lambda:tex('laminate_floor_02',1),'oak':lambda:tex('oak_wood_planks',1),'tile':lambda:tex('large_grey_tiles',.8),'kitchen':lambda:tex('interior_tiles',.8,bright=1.1),
+ 'drygrass':lambda:blend('withered_grass','Grass004',1.2,1.2,.3,.45,.7,ta='#d8c890',tb='#e8d890'),'wood':lambda:tex('laminate_floor_02',1),'oak':lambda:tex('oak_wood_planks',1),'tile':lambda:tex('Tiles074',.8,bright=1.0),'kitchen':lambda:tex('interior_tiles',.8,bright=1.1),
  'water':lambda:water(),'garage':lambda:tex('concrete_floor_worn_001',1),'counter':lambda:tex('granite_tile',.6,rough=.2),'plain':lambda:tex('Concrete034',1.4,bright=.6),'table':lambda:tex('oak_veneer_01',.8,tint='#c08a60',bright=.95)}
 def go(ids,tag='',out='out/r',px=None):
     os.makedirs(HERE+'/'+out,exist_ok=True)
