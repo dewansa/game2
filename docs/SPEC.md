@@ -459,7 +459,7 @@ There are 53 vehicles and 6 trailers.
 
 - One pickup trailer for cars and boats, which SUVs and vans can tow too.
 - Four semi trailers for liquid, grain, containers and box cargo, all 💵.
-- One **semi RV trailer**, which can be bought and lived in.
+- One **semi RV trailer**, the 2021 Pinnacle Grand, which can be bought and lived in.
 
 **Changed on page 9:** the 2000s sedan no longer has a police version, and the 2020s sporty sedan no longer has a coupe version.
 

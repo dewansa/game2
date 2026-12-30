@@ -502,5 +502,13 @@
   "year": null,
   "base": "*",
   "label": "Luxury Yacht Classic"
+ },
+ "v60": {
+  "name": "Pinnacle Grand",
+  "brand": null,
+  "model": "Pinnacle Grand",
+  "year": 2021,
+  "base": "* semi RV trailer, no real base given",
+  "label": "2021 Pinnacle Grand"
  }
 }
