@@ -2,7 +2,7 @@ name: Publish the game
 # Publishes only the built game (the game/ folder without its tools). The spec, photos and notes never leave the repository.
 on:
   push:
-    branches: [main, claude/project-thread-z9bppw]
+    branches: [main]
     paths: ['game/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:

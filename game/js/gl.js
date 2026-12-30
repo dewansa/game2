@@ -29,8 +29,8 @@ vec3 sea(vec2 q,int m){ float d=-D(q); if(q.x<0.||q.y<0.||q.x>${S.SIZE}.||q.y>${
  return c;}
 vec3 mat(int m,vec2 q){ if(m<3) return sea(q,m); vec3 c=T(gm[m],q); if(m==3)c*=vec3(1.16,.98,1.2);else if(m==4)c*=vec3(1.04,1.,1.22);else if(m==5)c=mix(c,vec3(dot(c,vec3(.33))),.22)*vec3(1.0,1.02,1.08);else if(m==6)c*=vec3(1.,1.02,1.3);else if(m==13)c=mix(c,vec3(dot(c,vec3(.33))),.3)*vec3(.62,.64,.6); float v=n(q*.021)*.6+n(q*.055+4.)*.4; c*=.955+.09*v; if(m==3||m==4||m==6) c=mix(c,c*vec3(1.05,1.0,.86),smoothstep(.45,.8,n(q*.03+11.))*.35);
  float d=D(q); if(m==10||m==11){ c=mix(c,c*vec3(.70,.66,.62),smoothstep(6.,1.2,d+n(q*.4)*1.6+sin(time*.42+n(q*.03)*6.)*.8)); } return c;}
-void main(){ vec2 e=w; if(zm>1.2) e+=(vec2(n(w*.7),n(w*.7+9.))-.5)*1.5+(vec2(n(w*3.1),n(w*3.1+5.))-.5)*.5;
- vec2 g=e/${S.CELL}.-.5,f=fract(g);ivec2 i=ivec2(floor(g));f=smoothstep(.12,.88,f);
+void main(){ vec2 e=w; ivec2 i0=ivec2(floor(w/${S.CELL}.-.5)); bool pv=at(i0)==17||at(i0+ivec2(1,0))==17||at(i0+ivec2(0,1))==17||at(i0+1)==17; if(zm>1.2&&!pv) e+=(vec2(n(w*.7),n(w*.7+9.))-.5)*1.5+(vec2(n(w*3.1),n(w*3.1+5.))-.5)*.5;
+ vec2 g=e/${S.CELL}.-.5,f=fract(g);ivec2 i=ivec2(floor(g));f=pv?smoothstep(.46,.54,f):smoothstep(.12,.88,f);
  int a=at(i),b=at(i+ivec2(1,0)),c=at(i+ivec2(0,1)),d=at(i+ivec2(1,1)); vec3 r; bool wat=a<3;
  if(a==b&&a==c&&a==d) r=mat(a,w); else { float A=(1.-f.x)*(1.-f.y),B=f.x*(1.-f.y),C=(1.-f.x)*f.y,E=f.x*f.y; if(b==a){A+=B;B=0.;} if(c==a){A+=C;C=0.;}else if(c==b){B+=C;C=0.;} if(d==a){A+=E;E=0.;}else if(d==b){B+=E;E=0.;}else if(d==c){C+=E;E=0.;}
   r=vec3(0); if(A>.004)r+=mat(a,w)*A; if(B>.004)r+=mat(b,w)*B; if(C>.004)r+=mat(c,w)*C; if(E>.004)r+=mat(d,w)*E; }
@@ -122,7 +122,7 @@ let sunI=0; export const setSun=v=>sunI=v; // 0..8, counterclockwise from the up
 export function shadow(id,x,y,r=0,o={}){ const a=art[id]; if(!a) return; const tall=(a.ht||0)>2.6&&!o.low?1:0,s=o.s||1; const al=o.a??1; const T0=a.sw?tex(id+'.s'):null;
   if(T0){ let v=((sunI+r*4/Math.PI)%8+8)%8; const i=Math.floor(v),f=v-i; for(const [c,k] of [[i%8,Math.min(1,2-2*f)],[(i+1)%8,Math.min(1,2*f)]]){ if(k<.05) continue; const u=(c%4)/4,w=(c>>2)/2,e=.002; bat(shad[1],T0.n,T0.t).add(x,y,a.sw*s,a.sw*s,r,al*k,o.sway||0,tall,u+e,w+e,u+.25-e,w+.5-e,1,1,1,1) } return }
   if(!a.l) return; const d=Math.min(o.ht??a.ht,14)*.55*s,an=-(sunI*45+45)*Math.PI/180; // away from the sun
-  const dx=-Math.cos(Math.PI+Math.PI/4-sunI*Math.PI/4)*d,dy=-Math.sin(Math.PI+Math.PI/4-sunI*Math.PI/4)*d; const c=Math.cos(r),q=Math.sin(r),u=a.cx*s,v=a.cy*s,l=a.l,iw=1/atlas.w,ih=1/atlas.h; for(const f of (o.low?[.35,.8]:[.25,.55,.85])) bat(shad[0],'@',atlas.t).add(x+u*c-v*q+dx*f,y+u*q+v*c+dy*f,a.w*s,a.h*s,r,al*.92,o.sway||0,tall,l[0]*iw,l[1]*ih,(l[0]+l[2])*iw,(l[1]+l[3])*ih,1,1,1,1) }
+  const dx=-Math.cos(Math.PI+Math.PI/4-sunI*Math.PI/4)*d,dy=-Math.sin(Math.PI+Math.PI/4-sunI*Math.PI/4)*d; const c=Math.cos(r),q=Math.sin(r),u=a.cx*s,v=a.cy*s,l=a.l,iw=1/atlas.w,ih=1/atlas.h; const ns=o.low?2:Math.max(3,Math.min(16,Math.ceil(d/.45))); for(let i=1;i<=ns;i++){ const f=o.low?i*.42:i/ns*.9; bat(shad[0],'@',atlas.t).add(x+u*c-v*q+dx*f,y+u*q+v*c+dy*f,a.w*s,a.h*s,r,al*.92,o.sway||0,tall,l[0]*iw,l[1]*ih,(l[0]+l[2])*iw,(l[1]+l[3])*ih,1,1,1,1) } }
 export const light=(x,y,w,h,r,c,i,ty=0)=>{ if(lights.n<900) lights.add(x,y,w,h,r,ty,0,0,c[0],c[1],c[2],i,0,0,0,0) };
 export const glow=(x,y,w,c,i,ty=3,h=w,r=0)=>{ if(glows.n<700) glows.add(x,y,w,h,r,ty,0,0,c[0],c[1],c[2],i,0,0,0,0) };
 function run(b,pr){ const n=b.n; if(!n) return; const st=16; gl.bindBuffer(gl.ARRAY_BUFFER,pr.b); gl.bufferData(gl.ARRAY_BUFFER,b.d.subarray(0,n*st),gl.STREAM_DRAW); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n); calls++ }
