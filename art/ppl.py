@@ -30,27 +30,27 @@ def strands(P,w,cols,taper=True):
 def hair(style,c1,c2,h,n=15000):
     if style=='bald': return
     A=np.array([.079,.099,.112])*1.03; q=np.random.default_rng(4); cr=np.array([0,-.35])
-    n=int(n*1.6)
+    n=int(n*1.6); lg=style in('long','bob','pony','bun'); A=A*(1.045 if lg else 1)
     if style in('curly','afro'):
         R0=.028 if style=='curly' else .062; d=q.normal(size=(n,3)); d[:,2]=np.abs(d[:,2]); d/=np.linalg.norm(d,axis=1)[:,None]; keep=~((d[:,1]>.62)&(d[:,2]<.42)); d=d[keep]; m=len(d); t=np.linspace(0,1,14); f=q.uniform(18,30,m)[:,None]; p0=q.random(m)[:,None]*6.28; e1=np.cross(d,[0,0,1.]); e1/=np.linalg.norm(e1,axis=1)[:,None]+1e-9; e2=np.cross(d,e1); ln=R0*q.uniform(.6,1.05,m)[:,None]
         P=h+d[:,None]*(A*1.0)[None,None]+d[:,None]*(ln*t)[...,None]+(e1[:,None]*np.cos(f*t+p0)[...,None]+e2[:,None]*np.sin(f*t+p0)[...,None])*(.0075 if style=='curly' else .006); strands(P,.0016,vary(c1,c2,m)); soft(*(h-[0,0,A[2]*.98+R0*.5]),2*A[0]+R0*.9,2*A[1]+R0*.9,2*A[2]+R0*.8,mat(c1,.9),1); return
     N_=int(n*1.1); d=q.normal(size=(N_*3,3)); d/=np.linalg.norm(d,axis=1)[:,None]
-    lo=np.where(d[:,1]>.30,(.30 if style in('long','bob','pony','bun') else .50)+.45*(d[:,1]-.3),np.where(d[:,1]>-.15,.02,-.42)) # hairline
+    lo=np.where(d[:,1]>.30,(.24+.10*np.clip((d[:,1]-.3)/.6,0,1)) if style in('long','bob','pony','bun') else .40+.40*(d[:,1]-.3),np.where(d[:,1]>-.15,.02,-.42)) # hairline: low and round for the long styles, so no bare triangle shows from above
     d=d[d[:,2]>lo+q.normal(size=len(d))*.03][:N_]; N_=len(d); L_={'buzz':.10,'short':.55,'mess':.6,'side':.85,'long':3.3,'pony':1.9,'bun':1.9,'bob':2.3}[style]
     G=2500 if style=='buzz' else 420 if style in('short','mess','side') else 620; gi=q.choice(N_,G,replace=False); from scipy.spatial import cKDTree; ci=cKDTree(d[gi]).query(d)[1]
     jit=q.normal(size=(G,3))*{'mess':1.1,'short':.42,'side':.28,'buzz':.3}.get(style,.10); gl=q.random(G); gc=q.uniform(.55,1.35,G); crown=np.array([.12,-.5,.86]); crown/=np.linalg.norm(crown); K=12
-    sgn=np.where(d[:,0]>(-.38 if style=='side' else .0)+.03*np.sin(d[:,1]*9),1.,-1.)[:,None]; ln=L_*q.uniform(.8,1.08,N_)[:,None]
+    sgn=np.where(d[:,0]>(-.38 if style=='side' else -.34 if style in('long','bob') else .0)+.03*np.sin(d[:,1]*9),1.,-1.)[:,None]; ln=L_*q.uniform(.8,1.08,N_)[:,None]
     def flow(x):
         if style in('short','mess','buzz'): r=x-crown; f=r/(np.linalg.norm(r,axis=1)[:,None]+.12)+np.cross(crown,x)*.7
         elif style=='side': f=np.concatenate([sgn,np.full_like(sgn,.35),0*sgn],1)
         elif style in('pony','bun'): f=np.array([0,-1.,.18])-x
-        else: f=np.concatenate([sgn,np.full_like(sgn,-.35),-.4+0*sgn],1)
+        else: r=x-crown; f=r/(np.linalg.norm(r,axis=1)[:,None]+.10)+np.cross(crown,x)*.30 # falls from the crown all round, with a fringe
         f=f+jit[ci]; f=f-x*(f*x).sum(1)[:,None]; return f/(np.linalg.norm(f,axis=1)[:,None]+1e-6)
     P=np.zeros((N_,K,3)); x=d.copy(); drop=np.zeros((N_,1)); base={'buzz':.006,'pony':.02,'bun':.02}.get(style,.05); amp={'buzz':.01,'mess':.17,'short':.11,'side':.10,'pony':.025,'bun':.025}.get(style,.06)
     for k in range(K):
         tt=k/(K-1); prof=math.sin(min(tt*2.2,1.57)); lf=1+(base+amp*gl[ci][:,None])*prof+q.uniform(0,.012,(N_,1)); p=x*A*lf; p[:,2]-=drop[:,0]; p[:,:2]*=1+drop*.35; P[:,k]=p
-        st=ln/(K-1); free=(x[:,2:3]<.02)&np.full((N_,1),style in('long','bob')); x2=x+flow(x)*np.where(free,0,st); x=x2/np.linalg.norm(x2,axis=1)[:,None]; drop=drop+np.where(free,st*.10,0)
-    tt=np.linspace(0,1,K)[None,:,None]; P=P*(1-.6*tt**1.3)+P[gi][ci]*.6*tt**1.3; P+=h+[0,-.006,0]
+        st=ln/(K-1); free=((x[:,2:3]<.02)|((x[:,1:2]>.35)&(x[:,2:3]<.30)))&np.full((N_,1),style in('long','bob')); x2=x+flow(x)*np.where(free,0,st); x=x2/np.linalg.norm(x2,axis=1)[:,None]; drop=drop+np.where(free&(x[:,1:2]<.35),st*.10,0)
+    tt=np.linspace(0,1,K)[None,:,None]; P=P*(1-.6*tt**1.3)+P[gi][ci]*.6*tt**1.3; P+=h+[0,.001 if lg else -.006,0]
     if style in('long','bob'): P[:,:,1]-=np.linspace(0,.02,K)[None]
     strands(P,.0016,vary(c1,c2,N_,j=.3)*gc[ci][:,None]); a=soft(*(h-[0,.008,A[2]*.985]),2*A[0]*.985,2*A[1]*.96,2*A[2]*.985,mat(c1,.95),1)
     if style=='pony': m=1600; s=np.linspace(0,1,12)[None]; j=q.normal(size=(m,2))*.012; P=np.stack([j[:,:1]*(1+1.6*np.sin(s*2.6)),-.105-.09*np.sin(s*1.7)+j[:,1:]*.8+0*s,.03-.26*s**1.4+0*j[:,:1]],-1)+h; strands(P,.002,vary(c1,c2,m,j=.35)); ring(*(h+[0,-.108,.028]),.016,.005,mat('#8a2030',.7))
@@ -67,9 +67,15 @@ POSE=dict(stand=dict(e=((-.235,-.035,1.14),(.235,-.035,1.14)),w=((-.245,.05,.90)
  run=dict(e=((-.27,.16,1.20),(.29,-.24,1.24)),w=((-.17,.36,1.24),(.24,-.13,1.02)),k=((-.10,-.10,.52),(.10,.36,.72)),a=((-.10,-.52,.40),(.10,.33,.30)),fr=(2,-2),lean=.09),
  reach=dict(e=((-.27,.18,1.12),(.27,.18,1.12)),w=((-.20,.44,.98),(.20,.44,.98)),k=((-.11,.08,.5),(.11,-.02,.5)),a=((-.12,.10,.09),(.12,-.18,.09)),fr=(6,-6),lean=.10),
  carry=dict(e=((-.27,.03,1.12),(.27,.03,1.12)),w=((-.20,.28,1.02),(.20,.28,1.02)),k=((-.11,.08,.5),(.11,-.02,.5)),a=((-.12,.12,.09),(.12,-.14,.09)),fr=(6,-6)),
- phone=dict(e=((-.26,-.02,1.14),(.25,.08,1.15)),w=((-.28,.05,.90),(.07,.28,1.22)),k=((-.10,.03,.5),(.10,.03,.5)),a=((-.11,-.01,.09),(.11,-.01,.09)),fr=(8,-8)),
+ phone=dict(e=((-.245,.0,1.10),(.245,-.0,1.10)),w=((-.115,.205,1.125),(.085,.195,1.13)),k=((-.10,.03,.5),(.10,.03,.5)),a=((-.11,-.01,.09),(.11,-.01,.09)),fr=(8,-8)),
  swim=dict(e=((-.31,-.10,1.14),(.29,-.10,1.66)),w=((-.29,-.02,.88),(.17,.02,1.90)),k=((-.10,-.06,.5),(.10,.05,.5)),a=((-.11,-.10,.12),(.11,.02,.10)),fr=(8,-8)),
  sit=dict(e=((-.27,.12,1.12),(.27,.12,1.12)),w=((-.16,.36,1.12),(.16,.36,1.12)),k=((-.11,.46,.55),(.11,.46,.55)),a=((-.12,.50,.09),(.12,.50,.09)),fr=(4,-4)))
+def held_phone(sk):
+    "phone resting in the right palm in front of the chest, screen tilted up to the face, thumb over the edge"
+    M=Matrix.Translation((.018,.292,1.205))@Matrix.Rotation(math.radians(8),4,'Z')@Matrix.Rotation(math.radians(24),4,'X'); a=set(bpy.data.objects); itm_phone(0,0)
+    for o in bpy.data.objects:
+        if o not in a: o.matrix_world=M@o.matrix_basis
+    merge([tube([[.075,.235,1.185],[.062,.268,1.222],[.030,.292,1.232]],[.012,.0105,.0085],None,10)],sk,.0045,3)
 def person(pose='stand',skin=1,hr=('short','black'),top='#5a3a8a',sleeve='long',pants='#26344c',shoe='#e4e2de',build=1.0,wide=1.0,hat=None,bag=None,short=False,vest=None,glasses=False,topm=None,collar=None,twist=0,skirt=None,hood=False,chest=True,belt=None,pm=None,shirtless=False,headturn=0):
     if hat and hr[0] in('short','mess','side','curly','afro'): hr=('buzz',hr[1])
     p=POSE[pose]; sk=skinm(SK[skin] if isinstance(skin,int) else skin); tm=topm or cloth(top); pm=pm or cloth(pants,700,.5); ln=p.get('lean',0); sw=.180*wide*build; S=[np.array([s*sw,ln-(.02*s*twist),1.405]) for s in(-1,1)]; O=[]
@@ -81,7 +87,8 @@ def person(pose='stand',skin=1,hr=('short','black'),top='#5a3a8a',sleeve='long',
         elif shirtless: O.append(limb(S[i],E,W,[.056*build,.043*build,.028*build]))
         elif sleeve=='short': m_=S[i]*.45+E*.55; O.append(tube(np.linspace(S[i],m_,5),[.064*build,.063*build,.062*build,.062*build,.063*build],None,16)); merge([limb(S[i]*.6+E*.4,E,W,[.045*build,.042*build,.028*build])],sk,.007,4)
         else: merge([limb(S[i],E,W,[.055*build,.043*build,.028*build])],sk,.007,4)
-        hand(W,W-E+[0,0,0 if pose!='phone' else .1],sk,s,curl=1.0 if pose in('walk','run','carry','phone','sit') else .3)
+        hand(W,(W-E) if pose!='phone' else ([-.42,.80,.35] if s>0 else [.80,.55,.45]),sk,s,curl=1.0 if pose in('walk','run','carry','sit') else -.6 if pose=='phone' and s>0 else .8 if pose=='phone' else .3)
+        if pose=='phone' and s>0: held_phone(sk)
     merge(O,tm,.009,5,noise=.010 if not shirtless else 0)
     if collar: ring(0,ln+.004,1.468,.060,.013,cloth(collar),sy=1.1)
     if hood: soft(0,ln-.115,1.36,.25,.15,.13,tm,.8,nz=.03); ring(0,ln-.03,1.46,.075,.024,tm,sy=1.1); [tube([[s*.03,ln+.055,1.455],[s*.035,ln+.10,1.40],[s*.033,ln+.118,1.3]],.0035,mat('#e8e6e0',.8),6) for s in(-1,1)]
@@ -135,7 +142,7 @@ def f():
     person('carry',**PL)
     with at(0,.36,0,.98): box(0,0,0,.42,.32,.26,mat('#a87c4c',.85,noise=.1,nscale=14),.006); box(0,0,.26,.425,.045,.001,mat('#e06a18',.35),0)
 @N_('n06','Player on the phone','')
-def f(): person('phone',**PL); itm_phone(.05,.385); [o for o in ()]; 
+def f(): person('phone',**PL)
 @N_('n07','Player driving','Seen without the car roof',1.5)
 def f():
     person('sit',**PL); sm=mat('#4a4643',.6,bump=.1); soft(0,.05,.45,.55,.58,.2,sm,.3); soft(0,-.2,.55,.55,.2,.75,sm,.35); wheel(0,.42,1.1,.19)
@@ -182,7 +189,7 @@ for i,(t,s,k) in enumerate(NPF()):
         k=dict(NPF()[i][2]); k.pop('pose',0); person(ps,**k)
         if 'mover' in t:
             with at(0,.36,0,.98): box(0,0,0,.42,.32,.26,mat('#a87c4c',.85,noise=.1,nscale=14),.006); box(0,0,.26,.425,.045,.001,mat('#e06a18',.35),0)
-        if ps=='phone': itm_phone(.05,.385)
+        pass
     N_(f'n{20+i}',t,s,1.45 if ps=='run' else 1.25,None,{'Beachgoer':'sand','Farmer':'field2','Mechanic':'garage','Jogger':'pave'}.get(t,'pave'))(f)
 G['field2']=lambda:tex('dirt',1.2)
 # ---- pets

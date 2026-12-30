@@ -1,14 +1,14 @@
 import os,sys,json
 A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 def im(id,css='',cls='ph'):
-    for d in('out/r','out/p'):
+    for d in('out/r','out/r','out/p'):
         p=f'{A}{d}/{id}.jpg'
         if os.path.exists(p): return f'<div class="{cls}" style="background-image:url(file://{p});{css}"></div>'
     print('missing',id); return f'<div class="{cls}"></div>'
 def rot(id):
     from PIL import Image
     q=f'{A}ui/rot_{id}.jpg'
-    for d in('out/r','out/p'):
+    for d in('out/r','out/r','out/p'):
         p=f'{A}{d}/{id}.jpg'
         if os.path.exists(p): Image.open(p).transpose(Image.ROTATE_90).save(q,quality=93); break
     return f'<div class="ph" style="background-image:url(file://{q})"></div>'
@@ -49,10 +49,8 @@ def gauge():
     return f'''<div class="cd"><div class="fuel">{ic('gas',22)}<div class="tr" style="background:#ecd1a0"><i style="width:63%;background:linear-gradient(#f5a623,#c77806)"></i></div></div><svg width="240" height="240" viewBox="0 0 240 240"><defs><radialGradient id="g"><stop offset="0" stop-color="#2a2e33"/><stop offset=".85" stop-color="#101214"/><stop offset="1" stop-color="#050506"/></radialGradient></defs><circle cx="120" cy="120" r="114" fill="#0a0b0c"/><circle cx="120" cy="120" r="110" fill="url(#g)" stroke="#8d949b" stroke-width="3"/>{t}<g font-family="Inter" font-size="13" font-weight="600" fill="#cfd3d7" text-anchor="middle">{n}</g><line x1="{120-14*math.cos(a)}" y1="{120-14*math.sin(a)}" x2="{120+76*math.cos(a)}" y2="{120+76*math.sin(a)}" stroke="#ff3b2e" stroke-width="4.500" stroke-linecap="round"/><circle cx="120" cy="120" r="9" fill="#d5d8db"/><text x="120" y="166" text-anchor="middle" font-family="Inter Display,Inter" font-weight="700" font-size="34" fill="#fff">34</text><text x="120" y="181" text-anchor="middle" font-family="Inter" font-size="12" fill="#a9afb5">mph</text><path d="M62 190l-14 10 14 10v-6h11v-8H62z" fill="#28d463" transform="translate(24 -5)"/><path d="M178 190l14 10-14 10v-6h-11v-8h11z" fill="#3a4046" transform="translate(-24 -5)"/><g transform="translate(120 205)"><circle r="10" fill="none" stroke="#ff4a3d" stroke-width="2"/><text y="4.500" text-anchor="middle" font-size="12" font-weight="800" font-family="Inter" fill="#ff4a3d">P</text></g></svg></div>'''
 def logo(s=1,c='#fff',sub=None,pro=('#fff','#111')):
     return f'<div class="logo" style="color:{c};font-size:{100*s}px"><span class="hls">HLS</span><span class="rt"><span class="pro" style="background:{pro[0]};color:{pro[1]}">PRO</span><span class="hy">Hyper<br>Life<br>Simulator</span></span></div>'
-def ll(d='#0e5a2c',t='#fff',s=1): return f'<div class="ll" style="font-size:{s*100}px;color:{t}"><i style="background:{d}"><svg viewBox="0 0 100 100"><path d="M29 24v46h22M45 24v0M49 24v46h22" fill="none" stroke="{t}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>Games</b><em>LeoLia</em></span></div>'
-orion=lambda c='#fff':f'<div class="ori" style="color:{c}">An <svg viewBox="0 0 60 60" width="56"><circle cx="30" cy="30" r="26" fill="none" stroke="{c}" stroke-width="4"/><path d="M15 30l26-11v22z" fill="{c}"/></svg> <b>Orion</b> company</div>'
 def shot(id): 
-    for d in('out/r','out/p'):
+    for d in('out/r','out/r','out/p'):
         if os.path.exists(f'{A}{d}/{id}.jpg'): return f'file://{A}{d}/{id}.jpg'
 U=[]
 def u(t,sub,html,w,h,bg='#23272b',cls=''): U.append((f'u{len(U)+1:02d}',t,sub,html,w,h,bg,cls))
@@ -60,9 +58,12 @@ gr=f'url({shot("t11") or shot("t05")}) center/cover'
 def ph_(t,sub,p): u(t,sub,p,560,960,'linear-gradient(150deg,#3b4650,#1b2026)')
 u('Logo at night','Bigger, bolder PRO, as you noted',logo(1.5),900,420,'radial-gradient(circle at 30% 20%,#1d3148,#0a121d)')
 u('Logo by day','',logo(1.5,'#10202c',None,('#10202c','#fff')),900,420,'linear-gradient(#a9d8f2,#f3e7cd)')
-u('LL Games logo at night','Dark green with white',ll('#0e5a2c','#fff')+'<div class="pres" style="color:#fff">presents...</div>',900,420,'#0b1220','col')
-u('LL Games logo by day','Light green with black',ll('#7fd08c','#0b120d')+'<div class="pres" style="color:#0b120d">presents...</div>',900,420,'#eef4ee','col')
-u('An Orion company','First thing on the loading screen',orion(),900,420,'#0b1220')
+def ogames(o,g,p): return f'<div class="og"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#35b45c"/><rect x="25" y="30" width="50" height="40" rx="11" fill="none" stroke="#0d5a2b" stroke-width="9.5"/></svg><div><b style="color:{o}">Orion <span style="color:{g}">Games</span></b><i style="color:{p}">Presents&hellip;</i></div></div>'
+glow=lambda x,y,c,r=46:f'radial-gradient(circle at {x}% {y}%,{c},transparent {r}%)'
+import random as _r; _r.seed(4); stars=','.join(f'radial-gradient(circle at {_r.uniform(1,99):.1f}% {_r.uniform(1,70):.1f}%,rgba(255,255,255,{_r.uniform(.35,.95):.2f}) 0 {_r.choice([.8,1.1,1.6])}px,transparent {_r.choice([1.6,2.2,2.8])}px)' for _ in range(90))
+u('Orion Games, first screen by day','The background follows the time of day in the game',ogames('#0b0d10','#6a23c9','#2c3a46'),1280,720,glow(76,8,'rgba(255,255,245,.95)',38)+',linear-gradient(#7fc4f0,#cfeaf8 62%,#f6f3e4)')
+u('Orion Games, first screen at sunset','',ogames('#0b0d10','#5a16b4','#3b2434'),1280,720,glow(50,104,'rgba(255,240,190,.98)',52)+',linear-gradient(#a9a4d6,#f0b1a6 45%,#ffc27a 78%,#ffd9a0)')
+u('Orion Games, first screen at night','Orion turns white here, because black disappears on a night sky',ogames('#fff','#b98cff','#b9c6d8'),1280,720,stars+','+glow(50,112,'rgba(60,98,150,.75)',60)+',linear-gradient(#050914,#0d1a30 70%,#16304e)')
 u('Money, health, hunger and energy','Rounded bars on a soft shadow',stats(),560,400,f'linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.1)),{gr}')
 u('Minimap','',mini(300),460,460,gr); u('Main menu hint','',esc,560,300,gr); u('Action hints','They show the key to press',''.join(hint(a,b) for a,b in(('X','Move crate'),('X','Open door'),('X','Get in'),('Z','Inventory'))),560,460,gr,'col')
 u('Car display','Speed, gasoline, turn signals and handbrake',gauge(),460,480,gr)
@@ -107,8 +108,9 @@ u('Weather icons','With the chances from your page','<div class="wx">'+''.join(f
 u('App and website icons','','<div class="ai">'+''.join(app(n,APP,92,'El Capitan Bank' if n=='Bank' else None) for n in APP)+''.join(app(n,SITE,92) for n in SITE)+'</div>',1000,560,'linear-gradient(150deg,#34404a,#171c21)')
 hero=f'{A}out/r/s01.jpg' if os.path.exists(f'{A}out/r/s01.jpg') else f'{A}out/p/s01.jpg'
 u('Home screen','The map flies by behind it',f'<div class="hm">{logo(.72)}<b>Play</b><b>Settings</b><b>Quit</b></div>',1280,760,f'linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.45) 26%,transparent 48%),url({shot("e13")}) center/cover','hmw')
-u('Welcome letter','Shown the first time you play','<div class="let"><p>Welcome to HLS PRO,</p><p>You\'re here, in El Capitan. It\'s a nice city by the coast, lots of opportunities, get a nice job, but an old trailer park isn\'t all too bad! So work your way up, get a house, make a business, and thrive in this world!</p><p>- LL Games</p></div>',900,760,f'linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url({shot("h01")}) center/cover')
+u('Welcome letter','Shown the first time you play','<div class="let"><p>Welcome to HLS PRO,</p><p>You\'re here, in El Capitan. It\'s a nice city by the coast, lots of opportunities, get a nice job, but an old trailer park isn\'t all too bad! So work your way up, get a house, make a business, and thrive in this world!</p><p>- Orion Games</p></div>',900,760,f'linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url({shot("h01")}) center/cover')
 u('Customize Character','',f'<div class="cu"><div class="nv"><span>Skin color</span><b>Hair</b><span>Clothes</span><span>Accessories</span><span>Gender</span></div><div class="gd">{im("n11","background-size:cover;background-position:50% 50%")}</div>{im("n01","background-size:190%;background-position:50% 45%","pv")}</div>',1280,760,'#1b2026')
+u('Orion Games, first screen at sunrise','',ogames('#0b0d10','#6a23c9','#4b3f55'),1280,720,glow(18,100,'rgba(255,248,214,.98)',50)+',linear-gradient(#9fc3ea,#e4cfe2 48%,#ffd3b6 80%,#ffe6c4)')
 page1=f'<div class="pg"><div class="tl">{stats()}</div><div class="bl">{mini(270)}</div><div class="trr">{esc}</div><div class="hh">{hint("X","Move crate")}</div></div>'
 U.append(('s01','Your page 1, as the game would show it','',page1,1600,998,f'radial-gradient(ellipse 34% 62% at 0% 0%,rgba(0,0,0,.72),transparent),radial-gradient(ellipse 24% 44% at 4% 100%,rgba(0,0,0,.62),transparent),radial-gradient(ellipse 16% 14% at 100% 0%,rgba(0,0,0,.6),transparent),url(file://{hero}) center/cover','full'))
 CSS=open(os.path.dirname(os.path.abspath(__file__))+'/ui.css').read()

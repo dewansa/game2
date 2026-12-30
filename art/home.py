@@ -91,10 +91,19 @@ def f(): box(0,0,.7,1.6,.75,.035,black(.5),.01); box(0,.25,.98,.8,.05,.35,black(
 def f(): tv(0,0)
 def tv(x,y,rot=0):
     with at(x,y,rot): box(0,0,0,1.7,.42,.45,wal(.6,rot=90),.012); box(0,.05,.45,.5,.22,.015,black(.2),.01); box(0,.06,.55,1.3,.045,.74,black(.25),.012); box(0,.035,.57,1.27,.003,.7,mat('#101418',.05),0); box(.55,-.08,.45,.26,.2,.05,black(.4),.01); box(-.5,-.08,.45,.05,.17,.018,black(.5),.006,20)
-@F_('f25','Bookshelf','',1.7,1)
-def f():
-    fr=wal(.5,rot=90); box(0,.0,0,1.1,.02,1.8,fr,0); box(0,.14,0,1.1,.02,1.8,fr,.0); [box(s*.54,.0,0,.025,.3,1.8,fr,.004) for s in(-1,1)]; box(0,0,1.6,1.06,.29,.02,fr,.004); x=-.5; cs=['#7a1f22','#1f3f5f','#d8c8a0','#2f5a40','#b8782a','#4a2a4a','#e0dcd0','#1a1c1e']
-    while x<.49: w=float(R.uniform(.018,.05)); dd=float(R.uniform(.15,.23)); box(x+w/2,-.14+dd/2+.03,1.62,w-.002,dd,R.uniform(.17,.25),mat(cs[R.integers(8)],.6,noise=.05),.002); x+=w
+def bookshelf(x=0,y=0,rot=0,w=1.1):
+    "standing upright against a wall, seen from straight above: the closed top board with things on it, front edge of the shelves and book spines just peeking out"
+    with at(x,y,rot):
+        fr=wal(.6,rot=90,bright=1.15); dk=wal(.5,rot=90,bright=.75); H=1.8; box(0,.0,H-.03,w,.32,.03,fr,.006); box(0,.15,0,w,.012,H,dk,0); [box(s*(w/2-.012),0,0,.024,.30,H-.03,fr,.002) for s in(-1,1)]
+        cs=['#7a1f22','#1f3f5f','#d8c8a0','#2f5a40','#b8782a','#4a2a4a','#e0dcd0','#1a1c1e']
+        for k in range(5):
+            z=.06+k*.35; box(0,0,z-.025,w-.05,.29,.025,fr,.002); xx=-w/2+.04
+            while xx<w/2-.08: ww=float(R.uniform(.018,.045)); box(xx+ww/2,-.075+float(R.uniform(-.018,.012)),z,ww-.002,.19,float(R.uniform(.18,.28)),mat(cs[R.integers(8)],.6,noise=.05),.002); xx+=ww
+        # on top: a lying stack, a leaning-free row held by a box, a small plant and a frame
+        z=H
+        for i,(c,a) in enumerate((('#1f3f5f',4),('#d8c8a0',-6),('#7a1f22',9))): box(-w*.30,.0,z,.24-.02*i,.17-.012*i,.03,mat(c,.6,noise=.05),.003,rot=a); box(-w*.30,.0,z+.004,.236-.02*i,.172-.012*i,.022,mat('#e8e2d2',.9),0,rot=a); z+=.031
+        box(.02,.0,H,.26,.20,.13,tex('hessian_230',.2,bright=1.2),.02); box(.02,.0,H+.10,.22,.16,.032,mat('#5a4632',.9),0); vase(w*.33,.0,H,'#c86a3a')
+F_('f25','Bookshelf','Stands upright against a wall',1.6,.9)(lambda:bookshelf())
 F_('f26','Persian rug','',3,2.2)(lambda:persian())
 F_('f27','Shaggy rug','',2.6,2)(lambda:(grid(-1,1,-.7,.7,30,30,lambda X,Y:0*X+.01,mat('#d8d0c0',.95)),(lambda p,a:leaves(np.c_[p,0*a+.01],np.c_[np.cos(a)*.7,np.sin(a)*.7,0*a+.8],.06,.009,leafmat(.9,.2),cols=vary('#bfb5a2','#efe8da',len(a)),shape=((0,1),(1,.5)),droop=.5))((R.random((46000,2))-.5)*[2,1.4],R.random(46000)*6.283)))
 @F_('f28','Floor lamp','',1.2)
@@ -304,7 +313,7 @@ def f():
     toilet(4.75,1.15,0); shower(4.65,-1.15); bsink(3.4,-1.4,180); plane(4.05,0,.003,2.2,3.38,tex('square_tiles_02',.6)); potted(2.4,1.3,.7)
 @RM('r02','Living room','',6.4,5)
 def f():
-    shellroom(6.4,5,tex('WoodFloor051',1.4),gn=((3.2,2.6,'win'),),ge=((1.2,.95,'door'),),wall='#dcd8ce'); persian(3.2,2.2,-.2,.1); sofa(2.4,CL['grey'](),3,x=-.2,y=1.35,pil=((-.7,'mustard',12),(.75,'white',-10))); sofa(.98,CL['blue'](),1,d=.9,x=-2.2,y=-.1,rot=90); box(-.2,.05,.3,1.2,.65,.05,wal(.6),.03); [cyl(-.2+sx*.5,.05+sy*.24,0,.022,.31,black()) for sx in(-1,1) for sy in(-1,1)]; item_mug(-.4,.0,.35); box(.1,.1,.35,.27,.2,.025,mat('#2a5a6a',.4),.004,12); tv(-.2,-2.15,180); potted(2.6,1.9,1.2); potted(-2.75,1.95,1); S['f25']['fn'] ; door(3.26,-1.76,155)
+    shellroom(6.4,5,tex('WoodFloor051',1.4),gn=((3.2,2.6,'win'),),ge=((1.2,.95,'door'),),wall='#dcd8ce'); persian(3.2,2.2,-.2,.1); sofa(2.4,CL['grey'](),3,x=-.2,y=1.35,pil=((-.7,'mustard',12),(.75,'white',-10))); sofa(.98,CL['blue'](),1,d=.9,x=-2.2,y=-.1,rot=90); box(-.2,.05,.3,1.2,.65,.05,wal(.6),.03); [cyl(-.2+sx*.5,.05+sy*.24,0,.022,.31,black()) for sx in(-1,1) for sy in(-1,1)]; item_mug(-.4,.0,.35); box(.1,.1,.35,.27,.2,.025,mat('#2a5a6a',.4),.004,12); tv(-.2,-2.15,180); potted(2.75,1.9,1.1); potted(-2.75,1.95,1); bookshelf(1.6,2.32,0); door(3.26,-1.76,155)
 @RM('r03','Kitchen','',5,4.2)
 def f():
     shellroom(5,4.2,tex('Tiles074',1.6,rough=.2,bright=.95),gn=((2.6,1.6,'win'),),gs=((1.1,.95,'door'),),wall='#c8d0c4'); counter(1.5,-1.65,1.75,0); counter(1.4,-.2,1.75,0,sink=True); counter(1.3,1.15,1.75,0,hob=True); counter(1.6,-2.15,.6,90)

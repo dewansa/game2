@@ -1,5 +1,4 @@
 import json,os,sys,urllib.request
-os.makedirs("tex",exist_ok=True)
 from concurrent.futures import ThreadPoolExecutor
 A=json.load(open('ph.json'))
 names='''leafy_grass grass_ground sparse_grass withered_grass forest_floor forest_leaves_02 grass_path_2 aerial_grass_rock
@@ -30,14 +29,4 @@ with ThreadPoolExecutor(12) as ex:
     for r in ex.map(one,names):
         if r:print(r)
 json.dump({n:(A[n].get('dimensions') or [2000,2000])[0]/1000 for n in names if n in A},open('dims.json','w'))
-get('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr','tex/sky.hdr')
-# ambientCG photo scans and the sky
-import io,zipfile
-def acg(n):
-    if os.path.exists(f'tex/{n}_c.jpg'): return
-    r=urllib.request.Request(f'https://ambientcg.com/get?file={n}_2K-JPG.zip',headers={'User-Agent':'art-tool'}); z=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(r,timeout=90).read()))
-    for k,s in(('Color','c'),('NormalGL','n'),('Roughness','r')):
-        for f in z.namelist():
-            if f.endswith(k+'.jpg'): open(f'tex/{n}_{s}.jpg','wb').write(z.read(f))
-for n in 'Asphalt012 Asphalt025C Asphalt031 Carpet015 Concrete034 Grass001 Grass002 Grass003 Grass004 Grass005 Grass008 Gravel022 Ground003 Ground027 Ground033 Ground037 Ground054 Ground080 Planks012 Planks021 Planks037A Road007 RoofingTiles013A Snow004 Tiles074 WoodFloor051'.split(): acg(n)
 get('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr','tex/sky.hdr')

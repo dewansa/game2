@@ -1,18 +1,19 @@
 import sys,os,json,html; A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; sys.path.insert(0,A); os.chdir(A)
 from ppl import *
-import fx
+import fx,new
 from reg import S
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
 UI=json.load(open(A+'ui/ui.json')); os.makedirs(A+'page/img',exist_ok=True)
-C=[('cars','Cars'),('trucks','Trucks, buses, trailers'),('boats','Boats'),('homes','Homes'),('commercial','Commercial'),('street','Street and yard'),('furniture','Furniture'),('rooms','Rooms'),('items','Items'),('people','People'),('pets','Pets'),('plants','Plants'),('water','Water'),('textures','Textures'),('effects','Weather and effects'),('scene','Your page 1'),('screen','Phone and display')]
+C=[('cars','Cars'),('trucks','Trucks, buses, trailers'),('boats','Boats'),('homes','Homes'),('floorplans','Empty floor plans'),('commercial','Commercial'),('street','Street and yard'),('furniture','Furniture'),('rooms','Rooms'),('items','Items'),('people','People'),('pets','Pets'),('plants','Plants'),('water','Water'),('textures','Textures'),('effects','Weather and effects'),('scene','Your page 1'),('screen','Phone and display')]
 D=[]; miss=[]
+VN={k:v['label'] for k,v in json.load(open(A+'vehicles.json')).items() if 'label' in v}; VN.setdefault('v60','2021 Pinnacle Grand')
 def one(a):
     i,p=a; im=Image.open(p).convert('RGB'); m=1600 if i[0]=='s' else 1100; g=im.copy(); g.thumbnail((m,m),Image.LANCZOS)
     if i=='s01': g.save(A+'page/img/s01.webp',quality=86,method=5)
     t=im.copy(); t=t.resize((max(1,round(t.width*330/t.height)),330),Image.LANCZOS) if t.width/t.height<2.6 else t.resize((860,max(1,round(t.height*860/t.width))),Image.LANCZOS); return i,g,t
 for k,n in C:
-    L=[(i,d['title'],d.get('sub',''),f'{A}out/r/{i}.jpg') for i,d in S.items() if d['cat']==k and k!='scene']
+    L=[(i,VN.get(i,d['title']),'' if d.get('sub','').startswith('From the') else d.get('sub',''),f'{A}out/r/{i}.jpg') for i,d in S.items() if d['cat']==k and k!='scene']
     if k=='scene': L=[('s01',UI[-1][1],'',A+'out/U/s01.jpg'),('s02','The same scene without the display','',A+'out/r/s01.jpg')]
     if k=='screen': L=[(i,t,s,f'{A}out/U/{i}.jpg') for i,t,s,w,h in UI[:-1]]
     for x in L:

@@ -1,4 +1,4 @@
 from ppl import *
-import fx
+import fx,new
 from reg import S
 main()

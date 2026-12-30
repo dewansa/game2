@@ -1,7 +1,13 @@
 from veh import *
+from veh import _Y
+from cars import ERA
 Y0=None
 def bigreg(id,t,sub,L,W,gnd='asphalt',**k):
-    return reg(id,t,k.pop('cat','trucks'),W+k.pop('mw',2.2),L+k.pop('mh',1.4),gnd,land=k.pop('land',L/W>3.3),sub=sub,cx=.25,cy=-.15,**k)
+    def deco(fn):
+        def g(): ERA[0]=_Y.get(id,2000); fn()
+        return R_(g)
+    R_=reg(id,t,k.pop('cat','trucks'),W+k.pop('mw',2.2),L+k.pop('mh',1.4),gnd,land=k.pop('land',L/W>3.3),sub=sub,cx=.25,cy=-.15,**k)
+    return deco
 def dual(y,W,m=None,r=.5,w=.27,axles=1):
     for sx in(-1,1):
         for k in(0,1):
@@ -14,6 +20,8 @@ def frame(y0,y1,z=.85,w=.86):
 def wfl(y,W,z=1.04): 
     for sx in(-1,1): box(sx*(W/2-.32),y,z,.62,1.15,.02,black(.7),.01)
 CAB=dict(gb=.95,gr=.86,shoulder=.10,crown=.03,trunkcut=None,rearglass=False,sideglass=False,mirrors='black',rows=1,seatrows=[],interior=True)
+from math import tan
+def solar(x,y,z,nx,ny,tilt=0,w=1.0,d=1.65,rot=0): box(x,y,z,w,d,.04,mat('#b8bcc0',.35,.9),.004); box(x,y,z+.035,w-.05,d-.05,.01,mat('#0a1228',.09,.1,1),0); [box(x+(k-2.5)*w/6.3,y,z+.046,.006,d-.06,.001,mat('#7d8696',.4),0) for k in range(6)]
 def boxbody(y,L,W,z,H,col='#eceae4',rb=8,m=None,seams=True,edge='#b8babd'):
     m=m or mat(col,.45,noise=.10,nscale=1.2); box(0,y,z,W,L,H-z,m,.03); e=mat(edge,.35,.9)
     for sx in(-1,1): box(sx*(W/2-.03),y,H-.02,.07,L+.02,.05,e,.012)
@@ -42,7 +50,7 @@ def f():
     for x in(-.55,.0): 
         for y in(1.2,): box(x-.1,y-.0,3.5,.5,1.05,.03,mat('#0c1530',.12,.2,1),.005)
     lathe([(0,.28),(.2,.24),(.3,.12),(.32,0)],-.55,-.7,3.47,mat('#f4f4f2',.35)); box(-1.24,-.6,3.2,.16,5.2,.16,mat('#3c3f46',.5),.06)
-    tube([[.95,-4.9,3.5],[.95,-3.2,3.5]],.02,steel())
+    tube([[.95,-4.9,3.5],[.95,-3.2,3.5]],.02,steel()); text('NORTHSTAR',.30,.0,4.72,3.505,mat('#5c6068',.3,.7),.004)
 @bigreg('v45','90s C-class RV','Can be lived in',7.6,2.35,mw=2,mh=1)
 def f():
     car(**{**CAB,**dict(L=2.4,W=2.0,H=2.0,color='#e6e1d2',cowl=1.05,wt=1.6,rt=2.3,rb=2.38,prof=[(0,.85),(.14,1.05),(1.05,1.22),(2.4,1.25)],bow=(.08,0),cr=(.16,.05),doors=(1.2,2.2),hoodcut=(.2,.95,.8),lights=OH,bump=('chrome','body'),wheels=(1.0,),oy=2.6,mirrors='chrome')})
@@ -53,6 +61,7 @@ def f():
     for y in(1.3,-2.6): box(.3,y,3.1,.42,.42,.1,mat('#c9cccb',.3,0,.5),.04)
     cyl(-.6,-2.2,3.1,.06,.2,black()); lathe([(0,.05),(.35,.09),(.37,.1),(.35,.05),(0,0)],-.5,1.5,3.25,mat('#d8d8d6',.4)); dual(-2.0,2.3,r=.4,w=.22)
     for i in range(7): box(.92,-3.72+.0,1.0+i*.3,.4,.05,.03,steel(),.005)
+    text('PINNACLE',.27,0,2.0,3.03,mat('#7a5434',.5),.02)
     for x in(.75,1.07): tube([[x,-3.78,.8],[x,-3.78,3.15],[x,-3.4,3.2]],.018,steel())
 # ---- semis
 def semi(id,t,sub,L,col,cab,after):
@@ -135,6 +144,20 @@ def f():
         for sx in(-1,1): tube([[sx*.99,y,.33],[sx*1.17,y,.33]],.32,rubber(),32); 
     for sx in(-1,1): box(sx*1.09,-.75,.68,.24,1.95,.03,m,.03); box(sx*1.0,-2.95,.55,.18,.08,.1,lamp('#a00a0c',.1),.01); box(sx*.55,-3.05,.52,.5,.55,.03,tex('metal_plate',.3,metal=.6,rough=.42,bright=2.6,sat=.1),.0)
     box(0,2.2,.6,.3,.25,.25,mat('#8b1a12',.4),.03); tube([[-.12,2.2,.8],[.12,2.2,.8]],.09,mat('#c8a030',.8))
+@bigreg('v60','RV semi trailer','Can be bought and lived in, towed by a semi',14.2,2.55,'concrete',mw=3.4,mh=1.2,land=True)
+def f():
+    L=14.2; frame(-L/2+.3,L/2-.5); [dual(y,2.5,r=.5) for y in(-L/2+1.3,-L/2+2.55)]
+    m=mat('#e6e4de',.32,0,.7,noise=.03,nscale=1); g=mat('#33363c',.25,.3,1); box(0,0,1.1,2.55,L,2.85,m,.16,seg=5)
+    for sx in(-1,1): box(sx*1.17,0,3.93,.10,L-.5,.05,mat('#a8abb0',.35,.8),.015); box(sx*1.02,0,3.945,.07,L-.9,.012,g,.0)
+    # slide-outs, the parts that make it a home when parked
+    for sx,y,l in((-1,1.7,4.6),(1,-1.5,3.4),(-1,-4.6,2.6)): box(sx*1.62,y,1.25,.95,l,2.35,m,.05); box(sx*1.62,y,3.6,.97,l+.03,.035,mat('#d3d1ca',.5),.012); box(sx*2.08,y,3.61,.05,l,.05,g,.01)
+    for y in(4.6,.2,-4.2): box(0,y,3.95,.78,1.1,.27,mat('#f0efea',.35),.11); [box(-.28+i*.08,y-.12,4.215,.03,.62,.01,black(),0) for i in range(8)]
+    for y in(2.6,-2.2,-6.0): box(.42,y,3.95,.46,.46,.1,mat('#9fb2ba',.08,0,1),.04)
+    for x in(-.5,.55): 
+        for y in(-.95,): solar(x*1.0,y-.0,3.96,1,1,w=.82,d=1.2)
+    box(0,6.0,3.95,1.3,.9,.03,mat('#0b0e12',.05,0,1),.01); lathe([(0,.3),(.22,.26),(.33,.13),(.35,0)],-.55,3.2,3.95,mat('#f4f4f2',.3)); cyl(.7,1.6,3.95,.06,.16,black())
+    tube([[1.36,2.6,3.55],[1.36,6.6,3.55]],.09,mat('#4a4e55',.7),16); text('PINNACLE GRAND',.30,-.0,-3.15,3.955,g,.004); [box(.95,-L/2-.05,1.0+i*.3,.4,.05,.03,steel(),.005) for i in range(9)]
+    for sx in(-1,1): box(sx*1.1,-L/2-.0,1.3,.12,.05,.5,lamp('#a00a0c',.2),.01)
 # ---- buses
 def bus(id,t,sub,L,col,**k):
     H=k.pop('H',3.0); deco=k.pop('deco')

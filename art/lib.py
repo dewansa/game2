@@ -277,7 +277,7 @@ def setup(samples=14,sunrot=0,exposure=.25,night=False):
     o=nt.nodes.new('ShaderNodeOutputWorld'); b=nt.nodes.new('ShaderNodeBackground'); nt.links.new(b.outputs[0],o.inputs[0])
     if night: b.inputs[0].default_value=(.02,.035,.08,1); b.inputs[1].default_value=.5
     else:
-        e=nt.nodes.new('ShaderNodeTexEnvironment'); p=HERE+'/tex/sky.hdr'
+        e=nt.nodes.new('ShaderNodeTexEnvironment'); p=HERE+'/tex/sky1k.hdr'; p=p if os.path.exists(p) else HERE+'/tex/sky.hdr'
         e.image=next((i for i in bpy.data.images if i.filepath==p),None) or bpy.data.images.load(p)
         mp=nt.nodes.new('ShaderNodeMapping'); tc=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs[0],mp.inputs[0]); mp.inputs['Rotation'].default_value[2]=math.radians(sunrot); nt.links.new(mp.outputs[0],e.inputs[0])
         mn=nt.nodes.new('ShaderNodeVectorMath'); mn.operation='MINIMUM'; mn.inputs[1].default_value=(6,6,6); nt.links.new(e.outputs[0],mn.inputs[0]); nt.links.new(mn.outputs[0],b.inputs[0]); b.inputs[1].default_value=.75
@@ -288,4 +288,4 @@ def sun(az=135,el=57,e=3.8,ang=1.0,col=(1,.93,.82)):
 def shoot(path,w,h,px=1000,cx=0,cy=0,transparent=False,top=120):
     s=bpy.context.scene; c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=max(w,h); c.clip_end=500; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); o.location=(cx,cy,top); s.camera=o
     k=px/max(w,h); s.render.resolution_x=round(w*k); s.render.resolution_y=round(h*k); s.render.resolution_percentage=100; s.render.film_transparent=transparent
-    s.render.image_settings.file_format='PNG' if transparent else 'JPEG'; s.render.image_settings.quality=93; s.render.filepath=path; bpy.ops.render.render(write_still=True)
+    s.render.image_settings.file_format='PNG' if transparent else 'JPEG'; s.render.image_settings.color_mode='RGBA' if transparent else 'RGB'; s.render.image_settings.quality=93; s.render.filepath=path; bpy.ops.render.render(write_still=True)

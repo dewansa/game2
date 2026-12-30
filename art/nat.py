@@ -45,14 +45,32 @@ def f():
 @T_('t07','Concrete road','',9)
 def f():
     fill(tex('Concrete034',1.6,bright=.72,tint='#e8e2d6',stain=.35,stcol='#5b554c')); j=mat('#25231f',.9); [box(0,y,-.02,30,.035,.026,j,0) for y in(-4,0,4)]; box(0,0,-.02,.035,30,.026,j,0); [mark(s,0,.10,30,'#c99a1c',.5) for s in(-.13,.13)]; cracks(6,8,2.4,.012); [plane(x,0,.004,.6,30,mat('#2b2926',.6,alpha=.16)) for x in(-2.6,-1.1,1.1,2.6)]
-@T_('t08','Patched road','',9)
+def tarsnake(x,y,a,l,k,w=.03,z=-.010):
+    "crack filled with hot tar: thin, wandering, slightly raised and glossy"
+    q=np.random.default_rng(int(k)); n=int(l/.03)+3; t=np.linspace(0,1,n); ph=q.random(6)*6.28; from_=l*(.022*np.sin(t*l*2.1+ph[0])+.012*np.sin(t*l*5.3+ph[1])+.006*np.sin(t*l*12+ph[2])+.003*np.sin(t*l*27+ph[3])); from_-=np.linspace(from_[0],from_[-1],n); X=x+t*l*math.cos(a)-from_*math.sin(a)*2.2; Y=y+t*l*math.sin(a)+from_*math.cos(a)*2.2
+    T=np.gradient(np.c_[X,Y],axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; N=np.c_[-T[:,1],T[:,0]]; ww=(w*(1+.3*np.sin(np.arange(n)*.31+k)+.22*np.sin(np.arange(n)*.83+2*k)).clip(.45,1.9))[:,None]; ww[0]=ww[-1]=.004
+    P=np.c_[X,Y]; mk(np.c_[np.vstack([P+N*ww,P-N*ww]),np.full(2*n,.0045+k*3e-5)],[[i,n+i,n+i+1,i+1] for i in range(n-1)],smat('#1a1918','#44423e',.6,9,.5,0,.42,.66))
+def cutpatch(x,y,w,d,m,k=0,rot=0,seal=.035,z=.0025,wear=.35):
+    "saw-cut asphalt repair: straight edges, thin worn tar seal, tyre-polished surface level with the road"
+    q=np.random.default_rng(int(k)+50); c=np.array([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]])+q.normal(size=(4,2))*.018; P=[]
+    for i in range(4):
+        a,b=c[i],c[(i+1)%4]; n=max(4,int(np.linalg.norm(b-a)/.07)); t=np.arange(n)/n; P.append(a+(b-a)*t[:,None]+q.normal(size=(n,2))*.0045)
+    P=np.vstack(P); P=rotz(np.c_[P,0*P[:,0]],rot)[:,:2]+[x,y]; n=len(P); h=z+k*1.2e-4; mk(np.c_[P,np.full(n,h)],[list(range(n))],m)
+    C=P.mean(0); T=np.roll(P,-1,0)-np.roll(P,1,0); T/=np.linalg.norm(T,axis=1)[:,None]; N=np.c_[T[:,1],-T[:,0]]; o=(seal*(.8+.3*np.sin(np.arange(n)*.23+k)+.2*np.sin(np.arange(n)*.71+2*k)).clip(.3,1.7))[:,None]
+    mk(np.c_[np.vstack([P+N*o,P-N*o*.45]),np.full(2*n,h+.0008)],[[i,(i+1)%n,n+(i+1)%n,n+i] for i in range(n)],smat('#171615','#4a4845',wear*1.6,5,.5,0,.45,.65))
+def wheelpaths(a=.035,xs=(-2.75,-1.15,1.15,2.75)): [plane(x,0,.0062+j*2e-5,.2+j*.11,30,mat('#141312',.5,alpha=a)) for x in xs for j in range(6)]
+def patched(P=9,per=None):
+    fill(blend('asphalt_02','asphalt_04',1.4,1.4,.3,.42,.72,ba=1.0,bb=.8)) 
+    old=lambda b:tex('asphalt_02',1.0,bright=b,rot=90,stain=.3,stcol='#6a6762',stscale=1.2); new=lambda b:blend('asphalt_02','asphalt_04',.75,.8,.9,.4,.7,ta='#c8ccd4',tb='#c8ccd4',ba=b*.62,bb=b*.55)
+    def f():
+        # a long utility trench, then square repairs of different ages, one repair cut into an older one
+        cutpatch(-1.75,.2,.95,7.2,new(.98),1,0,.03); cutpatch(1.9,2.3,1.9,1.35,old(.66),2,0,.04); cutpatch(2.25,1.95,.8,.75,new(.72),3,0,.03); cutpatch(1.55,-2.35,1.5,2.3,new(1.12),4,0,.028,wear=.6); cutpatch(-3.1,-2.7,.75,.8,old(.72),5,0,.03); cutpatch(.05,-.2,.7,.62,new(.80),6,0,.03)
+        for i,(x,y,a,l) in enumerate(((.55,3.4,-1.45,3.3),(-.9,2.9,-1.7,2.4),(2.7,-.2,2.9,2.3),(3.2,.9,-1.6,1.9),(-3.0,1.6,-1.3,2.9),(-.6,-1.6,-1.2,1.7),(.35,-1.35,.25,.75),(-3.5,-1.4,.12,1.2),(2.9,-3.3,1.5,1.5))): tarsnake(x,y,a,l,i+3,.017+.007*(i%3))
+        cracks(9,7,1.6,.006,seed=11)
+    (per(f,P) if per else f())
+@T_('t08','Patched road','Repairs of different ages, with sealed cracks',9)
 def f():
-    fill(tex('asphalt_02',1.4)); [mark(s,0,.10,30,'#b99a4c',.8) for s in(-.09,.09)]
-    for x,y,w,d,k in((-2.2,1.8,1.6,2.4,0),(1.9,-1.4,2.0,1.1,1),(-1.6,-2.9,1.1,1.0,0),(2.7,2.9,1.3,1.6,1),(.2,.4,1.0,5.2,0)): patch(x,y,w,d,tex('clean_asphalt',1,bright=.55 if k else .85))
-    cracks(16,9,2.5,.022); m=mat('#0b0b0b',.3); 
-    r=np.random.default_rng(5)
-    for i in range(7): 
-        x,y=(r.random(2)-.5)*8; t=np.linspace(0,1,30); a=r.random()*6; tube(np.c_[x+t*2.2*math.cos(a)+.12*np.sin(t*9+i),y+t*2.2*math.sin(a)+.12*np.cos(t*7),0*t-.012],.03,m,8)
+    patched(); wheelpaths(); [mark(s,0,.10,30,'#b99a4c',.85,z=.0075) for s in(-.09,.09)]; [mark(s,0,.12,30,'#c5c2b6',.8,z=.0075) for s in(-3.6,3.6)]
 @T_('t09','Highway','',14)
 def f():
     fill(tex('asphalt_04',1.4,bright=.6)); [mark(0+x,y,.13,3) for x in(-1.85,1.85) for y in(-10.5,-1.5,7.5)] ; mark(-5.5,0,.15,30,'#c99a1c'); mark(5.5,0,.15,30); box(-6.6,0,0,.18,30,.5,tex('Concrete034',1),.03)
