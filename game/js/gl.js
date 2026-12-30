@@ -9,8 +9,9 @@ const HEAD=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2DArray;`;
 const NOISE=`float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}`;
-const TEX=`uniform sampler2DArray tx;uniform float ts[${TILES.length}];
+const PAT=/t(07|20|2[2-7]|3[0-5]|39)/; const TEX=`uniform sampler2DArray tx;uniform float ts[${TILES.length}];const int pt[${TILES.length}]=int[${TILES.length}](${TILES.map(t=>+PAT.test(t))});
 vec3 T(int m,vec2 w){float s=ts[m];vec2 u=w/s;vec2 dx=dFdx(u),dy=dFdy(u);vec3 a=textureGrad(tx,vec3(u,m),dx,dy).rgb;
+ if(pt[m]==1)return a*(.94+.12*n(w*.13+float(m)*7.)); // bricks and boards keep their pattern
  mat2 R=mat2(.8,.6,-.6,.8)*.61;vec3 b=textureGrad(tx,vec3(R*u+.37,m),R*dx,R*dy).rgb;return mix(a,b,smoothstep(.3,.7,n(w*.11+float(m)*7.)));}`;
 const VQ=HEAD+`in vec2 p;uniform vec4 M;uniform vec2 O;out vec2 w,s;void main(){s=p*.5+.5;w=O+p.x*M.xy+p.y*M.zw;gl_Position=vec4(p,0,1);}`;
 const FG=HEAD+`in vec2 w;out vec4 o;uniform sampler2D idx,dst;uniform float time,wet,storm,zm;uniform int gm[18];${NOISE}${TEX}
@@ -38,7 +39,7 @@ void main(){ vec2 e=w; ivec2 i0=ivec2(floor(w/${S.CELL}.-.5)); bool pv=at(i0)==1
  o=vec4(r,1);}`;
 const VM=HEAD+`in vec2 a;in float l;in vec4 c;uniform vec4 V;uniform vec2 O;out vec2 w;flat out int L;out vec4 k;void main(){w=a;L=int(l+.5);k=c;vec2 d=a-O;gl_Position=vec4(d.x*V.x+d.y*V.z,d.x*V.y+d.y*V.w,0,1);}`;
 const FM=HEAD+`in vec2 w;flat in int L;in vec4 k;out vec4 o;uniform float wet,alpha,zm,time;${NOISE}${TEX}
-void main(){ vec3 c; float a=k.a*alpha; if(L==98){ c=k.rgb; a*=mix(.96,.62,smoothstep(.45,.75,n(w*2.6)*.5+n(w*9.)*.5)); } else if(L>=90) c=k.rgb; else if(L<3){ vec2 q=w+vec2(n(w*.6+time*.4),n(w*.6-time*.3))*.8; c=T(L,q)*k.rgb*1.15; } else { c=T(L,w)*k.rgb; c*=.965+.07*n(w*.045); }
+void main(){ vec3 c; float a=k.a*alpha; if(L==98){ c=k.rgb; a*=mix(.95,.6,smoothstep(.42,.86,n(mat2(.8,.6,-.6,.8)*w*2.9)*.45+n(mat2(.6,.8,-.8,.6)*w*9.7)*.33+n(mat2(.28,.96,-.96,.28)*w*27.)*.22)); } else if(L>=90) c=k.rgb; else if(L<3){ vec2 q=w+vec2(n(w*.6+time*.4),n(w*.6-time*.3))*.8; c=T(L,q)*k.rgb*1.15; } else { c=T(L,w)*k.rgb; c*=.965+.07*n(w*.045); }
  if(wet>.01&&L!=${FLAT}&&L>2){ c*=1.-.34*wet; float pu=smoothstep(.62,.7,n(w*.16+5.)*.65+n(w*.7)*.35)*wet; c=mix(c,c*.5+vec3(.17,.2,.235),pu*.8);} o=vec4(c*a,a);}`;
 const VS=HEAD+`in vec2 p;in vec4 A;in vec4 B;in vec4 U;in vec4 C;uniform vec4 V;uniform vec2 O;uniform float time,wind;out vec2 u,q,wp;out vec4 c;flat out float al,sh;
 void main(){ vec2 e=p; float s=sin(B.x),k=cos(B.x); vec2 l=e*A.zw*.5; if(B.z>0.){ float ph=A.x*.37+A.y*.21; float g=(sin(time*1.7+ph)+.5*sin(time*3.1+ph*2.))*B.z*wind; l+=vec2(g,g*.6);} vec2 w=A.xy+vec2(l.x*k-l.y*s,l.x*s+l.y*k); wp=w; vec2 d=w-O; gl_Position=vec4(d.x*V.x+d.y*V.z,d.x*V.y+d.y*V.w,0,1); q=e; u=mix(U.xy,U.zw,e*.5+.5); c=C; al=B.y; sh=B.w; }`;

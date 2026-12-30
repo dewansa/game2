@@ -24,7 +24,7 @@ export const ramps=SPOTS.ramps.map((r,i)=>({x:r[0],y:r[1],h:r[2],n:r[3],i})); co
 const st={pts:0,mul:0,t:0,drift:0,kind:'',miss:new Map(),e:null,hold:0}; const calm=()=>!L.peds.some(p=>Math.hypot(p.x-P.x,p.y-P.y)<7);
 export function stunt(n,name){ if(K.jobs.cur&&!K.jobs.cur.free&&!K.jobs.cur.fun) return; st.pts+=n; st.t=2.6; if(name!==st.kind){st.mul=Math.min(8,st.mul+1);st.kind=name} show(name) }
 function show(name){ if(!st.e)st.e=el('<div id="stu" class="sh"><b></b><span></span></div>'); st.e.firstChild.textContent=Math.round(st.pts*Math.max(1,st.mul)); st.e.lastChild.textContent=name+(st.mul>1?'  x'+st.mul:'') }
-function bank(){ const n=Math.round(st.pts*Math.max(1,st.mul)); st.pts=st.mul=0;st.kind=''; st.e?.remove();st.e=null; if(n<40) return; const f=F(); const rec=n>(f.best.combo||0); if(rec)f.best.combo=n; const s=cl(Math.round(n/25),1,40); xp(s); U.fillBoost?.(n/260); U.pop(rec&&n>200?'New best combo: '+n+'!':rnd(['Smooth!','Nice moves!','Stylish!','Cool driving!'])+' '+n,'+'+s+' stars'); f.best.style=(f.best.style||0)+n }
+export const banked={n:0},combo=()=>Math.round(st.pts*Math.max(1,st.mul)); function bank(){ const n=Math.round(st.pts*Math.max(1,st.mul)); st.pts=st.mul=0;st.kind=''; st.e?.remove();st.e=null; banked.n+=n; if(n<40) return; const f=F(); const rec=n>(f.best.combo||0); if(rec)f.best.combo=n; const s=cl(Math.round(n/25),1,40); xp(s); U.fillBoost?.(n/260); U.pop(rec&&n>200?'New best combo: '+n+'!':rnd(['Smooth!','Nice moves!','Stylish!','So cool!'])+' '+n,'+'+s+' stars'); f.best.style=(f.best.style||0)+n }
 U.crashed=v=>{ if(v>4&&st.pts){ st.pts=st.mul=0;st.e?.remove();st.e=null;U.pop('Combo lost','Ouch!') } };
 U.smash=()=>{ if(calm())stunt(12,'Smash') };
 // called from drive(): true while the car is flying
