@@ -90,7 +90,7 @@ FN.onTick(dt=>{
 });
 FN.onDraw(vis=>{
   if(P.view0)return;
-  if(tr)for(const q of tr.pts)if(q.on&&vis(q,2)){ const s=(tr.foot?.8:1.35)+Math.sin(T.now*3+q.t*2)*.06; GL.part(GL.LAY.low,star(),q.x,q.y,s,s,Math.sin(T.now*1.6+q.x)*.25+K.cam.r,{sh:0,k:'st'}) }
+  if(tr)for(const q of tr.pts)if(q.on&&vis(q,2)){ const s=(tr.foot?.8:1.65)+Math.sin(T.now*3+q.t*2)*.06; GL.part(GL.LAY.low,star(),q.x,q.y,s,s,Math.sin(T.now*1.6+q.x)*.25+K.cam.r,{sh:0,k:'st'}) }
   for(const q of ups){ const k=q.t/.35; GL.part(GL.LAY.tall,star(),q.x,q.y,1.4+k*1.8,1.4+k*1.8,k*2,{sh:0,k:'st',a:1-k}) }
   if(chest&&vis(chest,3)){ const fall=chest.op?0:Math.max(0,1-chest.t*2.2),s=1.5+fall*3,r=3.2+Math.sin(T.now*4)*.2,a=chest.op?cl(7-chest.t,0,1):1;
     GL.part(GL.LAY.low,GL.tex('fx_ring'),chest.x,chest.y,r,r,0,{sh:0,k:'cr',tint:[1,.85,.3],a:a*.9}); GL.part(GL.LAY.ppl,box(chest.op),chest.x,chest.y,s,s,0,{sh:.4,k:'cb',a}) }
