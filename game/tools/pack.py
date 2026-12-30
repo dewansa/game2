@@ -38,6 +38,8 @@ def one(i):
         save(im,i+'.webp',86); e['tile']=1; e['a']=[int(x) for x in np.asarray(im).reshape(-1,3).mean(0)]
         return e,None
     im=im.convert('RGBA'); e['cx']=round(m.get('ox',0),3); e['cy']=round(-m.get('oy',0),3); pl=PL.get(i)
+    if not pl and k=='c' and int(i[1:])>26: # neighborhood buildings: outline from the art, or its box
+        pl=[[x,-y] for x,y in m['plan']] if m.get('plan') else [[a*w*.475+m.get('ox',0),b*h*.475+m.get('oy',0)] for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
     if pl: e['pl']=[[x,-y] for x,y in pl]
     if not real:
         e['z']=1; M=Image.new('L',im.size,0); d=ImageDraw.Draw(M)
