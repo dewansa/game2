@@ -1,7 +1,7 @@
 // Small games inside the game: each opens on its own canvas over the city. open(o) runs one until o.end(result).
 import * as K from './game.js'; import * as SND from './sound.js'; import * as UI from './ui.js'; import * as FN from './fun.js'; import * as W from './world.js'; import * as SH from './shop.js'; import {G,O,save} from './state.js';
 const {P,U,T}=K,{esc}=UI,{F,tone,tada,pip,xp}=FN,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=a=>a[Math.random()*a.length|0],shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
-const IM=new Map(); export const img=id=>{ let i=IM.get(id); if(!i){i=new Image();i.src=(id[1]==='_'?'img/':'a/')+id+'.webp';IM.set(id,i)} return i };
+const IM=new Map(); export const img=id=>{ let i=IM.get(id); if(!i){i=new Image();i.src=(id[1]==='_'?'img/':id[0]==='i'?'img/ui/':'a/')+id+'.webp';IM.set(id,i)} return i };
 export function pict(x,id,cx,cy,w,h,r=0,a=1){ const i=img(id); if(!i.complete||!i.naturalWidth) return; const k=Math.min(w/i.naturalWidth,h/i.naturalHeight),W1=i.naturalWidth*k,H=i.naturalHeight*k; x.save();x.globalAlpha*=a;x.translate(cx,cy);x.rotate(r);x.drawImage(i,-W1/2,-H/2,W1,H);x.restore() }
 export const rr=(x,a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)}; export const txt=(x,s,a,b,z,c='#fff',al='center',wt=750)=>{x.font=`${wt} ${z}px ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif`;x.fillStyle=c;x.textAlign=al;x.textBaseline='middle';x.fillText(s,a,b)};
 let cur=null; export const running=()=>cur;
