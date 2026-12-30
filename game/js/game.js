@@ -45,7 +45,7 @@ function drive(dt){ const c=P.car; const boat=c.sp.boat; let fw=I.up,bk=I.down; 
   if(c.x<40||c.y<40||c.x>S.SIZE-40||c.y>S.SIZE-40){c.x=Math.max(40,Math.min(S.SIZE-40,c.x));c.y=Math.max(40,Math.min(S.SIZE-40,c.y));c.vx*=.5;c.vy*=.5;if(!world.sea){world.sea=1;U.say?.('That is the open ocean. Time to turn back.')}}
   if(!boat&&!dry(c.x,c.y)&&GL.shoreAt(c.x,c.y)<-3.5){ sink(c);return }
   C.carWorld(c,(o,v,loose)=>{ if(loose)knock(o,c,v);else bump(o,v) });
-  for(const o of T.rivals?[...L.cars,...T.rivals]:L.cars){ const k=C.carCar(c,o); if(!k) continue; const ovx=Math.sin(o.h)*o.v+o.vx,ovy=-Math.cos(o.h)*o.v+o.vy; const v=c.hit(k[0],k[1],k[2],k[3],k[4],1/o.sp.mass,ovx,ovy); if(v>.4){L.shove(o,-k[2]*c.jn,-k[3]*c.jn,((k[0]-o.x)*-k[3]-(k[1]-o.y)*-k[2])*.3*c.jn/1.5);bump(o,v,true)} }
+  for(const o of T.rivals?[...L.cars,...T.rivals]:L.cars){ if(o.soft)continue; const k=C.carCar(c,o); if(!k) continue; const ovx=Math.sin(o.h)*o.v+o.vx,ovy=-Math.cos(o.h)*o.v+o.vy; const v=c.hit(k[0],k[1],k[2],k[3],k[4],1/o.sp.mass,ovx,ovy); if(v>.4){L.shove(o,-k[2]*c.jn,-k[3]*c.jn,((k[0]-o.x)*-k[3]-(k[1]-o.y)*-k[2])*.3*c.jn/1.5);bump(o,v,true)} }
   for(const o of own)if(o!==c){const k=C.carCar(c,o);if(k){const v=c.hit(k[0],k[1],k[2],k[3],k[4],1/o.sp.mass,o.vx,o.vy);if(v>.2){o.vx-=k[2]*c.jn/o.sp.mass;o.vy-=k[3]*c.jn/o.sp.mass;bump(o,v)}}}
   const d=Math.hypot(c.x-ox,c.y-oy); G.stats.km+=d/1000; if(c.gs==='dirt'||c.gs==='sand'||c.gs==='grass')c.dirt=Math.min(1,c.dirt+d*.0011*(1+E.W.wet)); skidMarks(c,dt); P.x=c.x;P.y=c.y;P.h=c.h;
   if(c.eng)try{c.eng.set({x:c.x,y:c.y,speed:Math.abs(u),throttle:Math.abs(c.thr),surface:c.gs,slip:Math.min(1,c.slip*2.5),wet:E.W.wet,on:c.on,mine:true})}catch{}
@@ -113,3 +113,4 @@ export function draw(dt,opt={}){ const {w,h}=GL.size(); const V=T.view,sk=T.sky|
 const o_=rb=>insideNow!==rb||rb.dirty;
 export const hash=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v)}; let ndT=0,nd=null; function nearDoor(){ if(T.now-ndT>.2){ndT=T.now;nd=null;for(const o of [...W.homes,...W.shops])if(!o.locked&&(fadeR.get(o)??1)<.98)nd=o} return nd }
 export const edge2=(c,x,y)=>{const dx=x-c.x,dy=y-c.y,fx=Math.sin(c.h),fy=-Math.cos(c.h);return Math.hypot(Math.max(0,Math.abs(dx*fx+dy*fy)-c.sp.len/2),Math.max(0,Math.abs(-dx*fy+dy*fx)-c.sp.wid/2))};
+export const isDog=k=>k<='k06'||k==='k18';
