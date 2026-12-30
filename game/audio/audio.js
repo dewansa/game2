@@ -34,6 +34,7 @@ export const VEHICLES = {
   v54: V('diesel_pickup', { pitch: .84, cut: 3000, gain: 1.05, red: 2700, gears: 5 }), v55: V('bus', { cut: 3000, red: 2300, gears: 6 }),
   v56: V('bus', { pitch: 1.07, cut: 2000, gain: .85, red: 2200, gears: 8 }), v57: V('diesel_pickup', { pitch: 1.06, cut: 3000, gain: .9, red: 3300, gears: 4 }),
   v58: V('van', { pitch: .97, cut: 3000, gain: .85, red: 4000, gears: 6 }), v59: V('semi', { pitch: .95, cut: 3200, gain: 1.2, red: 2100, gears: 6 }),
+  v61: V('v8_classic', { pitch: .74, cut: 7000, gain: 1.3, red: 5200, gears: 3 }), v62: V('car4_old', { pitch: 1.75, cut: 5200, gain: .65, red: 7000, gears: 2 }), v63: V('van', { pitch: 1.05, cut: 2600, gain: .75, red: 3800, gears: 4 }),
   b01: V('boat', { pitch: 1.35, cut: 4200, gain: .8, red: 3900, boat: 1 }), b02: V('boat', { pitch: 1.6, cut: 5600, gain: .95, red: 4300, boat: 1 }),
   b03: V('boat', { pitch: .85, cut: 2600, gain: .8, red: 2700, boat: 1 }), b04: V('boat', { pitch: 1.05, cut: 2700, gain: .7, red: 2700, boat: 1 }),
   b05: V('boat', { pitch: 1.12, cut: 4000, red: 3400, boat: 1 }), b06: V('v8_classic', { pitch: .9, cut: 4200, gain: 1.05, red: 4600, boat: 1 }),
