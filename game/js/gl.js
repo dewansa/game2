@@ -50,9 +50,9 @@ void main(){ vec4 x=texture(t,u); if(mode==1){ float a=x.a*al; o=vec4(a,a*sh,a*s
 // character: red skin, green top, blue pants in the mask
 const FQ=HEAD+`in vec2 w,s;out vec4 o;uniform sampler2D sd;uniform float sun;void main(){float a=texture(sd,s).r*sun;o=vec4(vec3(.05,.065,.12)*a,a);}`;
 const VL=HEAD+`in vec2 p;in vec4 A;in vec4 B;in vec4 C;uniform vec4 V;uniform vec2 O;out vec2 q;out vec3 c;flat out float ty;void main(){float s=sin(B.x),k=cos(B.x);vec2 l=p*A.zw*.5;vec2 w=A.xy+vec2(l.x*k-l.y*s,l.x*s+l.y*k);vec2 d=w-O;gl_Position=vec4(d.x*V.x+d.y*V.z,d.x*V.y+d.y*V.w,0,1);q=p;c=C.rgb*C.a;ty=B.y;}`;
-const FL=HEAD+`in vec2 q;in vec3 c;flat in float ty;out vec4 o;void main(){ float a; if(ty<.5){float r=length(q);a=pow(max(0.,1.-r),2.)*(1.+.6*exp(-r*r*18.));} else if(ty<1.5){ float y=(1.-q.y)*.5; float w=.10+y*.75; float x=abs(q.x)/w; a=smoothstep(1.,.15,x)*pow(1.-y,1.5)*smoothstep(0.,.05,y);} else if(ty<2.5){vec2 e=smoothstep(vec2(1.),vec2(.72),abs(q));a=e.x*e.y;} else {float r=length(q);a=smoothstep(1.,.0,r);a*=a;a+=smoothstep(.34,.2,r)*.9;} o=vec4(c*a,a);}`;
+const FL=HEAD+`in vec2 q;in vec3 c;flat in float ty;out vec4 o;void main(){ float a; if(ty<.5){float r=length(q);a=pow(max(0.,1.-r),2.)*(1.+.15*exp(-r*r*18.));} else if(ty<1.5){ float y=(1.-q.y)*.5; float w=.16+y*.72; float x=abs(q.x)/w; a=smoothstep(1.,.15,x)*pow(1.-y,1.5)*smoothstep(0.,.05,y);} else if(ty<2.5){vec2 e=smoothstep(vec2(1.),vec2(.72),abs(q));a=e.x*e.y;} else {float r=length(q);a=smoothstep(1.,.0,r);a*=a;a+=smoothstep(.34,.2,r)*.9;} o=vec4(c*a,a);}`;
 const FC=HEAD+`in vec2 w,s;out vec4 o;uniform sampler2D sc,li,sd,cl;uniform float clouds,time,rain,night,vig,zm,flash,cloud,fade,sat;uniform vec2 rs;uniform vec3 tint;${NOISE}
-void main(){ vec3 c=texture(sc,s).rgb; vec3 L=texture(li,s).rgb*2.;
+void main(){ vec3 c=texture(sc,s).rgb; vec3 L=texture(li,s).rgb*2.; float mL=max(L.r,max(L.g,L.b)); L*=mix(1.,(mL>.45?.45+(1.-exp(-(mL-.45)*1.1))*.5:mL)/max(mL,.001),night);
  if(cloud>0.){ float k=smoothstep(.45,.75,n(w*.0075+time*.012)*.65+n(w*.02+time*.02)*.35)*cloud; L*=1.-k*.34; }
  c*=L+flash; 
  if(rain>.01){ if(zm>5.){ vec2 g=w*1.7; for(int i=0;i<2;i++){ vec2 id=floor(g),f=fract(g)-.5; float r=h(id+float(i)*17.); float t=fract(time*1.5+r*9.); float on=step(1.-rain*.26,h(id+floor(time*1.5+r*9.)*3.1+float(i))); vec2 cc=(vec2(h(id+3.),h(id+7.))-.5)*.6; float d=length(f-cc); c+=vec3(.55,.6,.66)*on*smoothstep(.035,.0,abs(d-t*.3))*(1.-t)*.4; g=g*1.31+5.; } }
@@ -79,7 +79,7 @@ function mk(b){ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bi
 const T=new Map(); let busy=0; const wait=[];
 export function tex(name){ let t=T.get(name); if(!t&&name.startsWith('me.'))return null; if(!t){ t={n:name,t:null,last:frame,sz:0}; T.set(name,t); wait.push(t); pump() } t.last=frame; return t.t?t:null }
 // a picture made in the browser, such as a footprint or the player's own clothes
-export function addTex(name,src){ const old=T.get(name); if(old?.t)gl.deleteTexture(old.t); const t={n:name,t:mk(src),last:1e12,sz:0,w:src.width,h:src.height}; T.set(name,t); return t }
+export function addTex(name,src){ const old=T.get(name); if(old?.t)gl.deleteTexture(old.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); const t0=mk(src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); const t={n:name,t:t0,last:1e12,sz:0,w:src.width,h:src.height}; T.set(name,t); return t }
 async function pump(){ while(busy<6&&wait.length){ const t=wait.pop(); if(frame-t.last>240){T.delete(t.n);continue} busy++; img('a/'+t.n+'.webp',!/\.(s|m)$/.test(t.n)).then(b=>{t.t=mk(b);t.w=b.width;t.h=b.height;t.sz=b.width*b.height*5.4;bytes+=t.sz;b.close();t.at=performance.now()}).catch(()=>{}).finally(()=>{busy--;pump()}) } }
 function evict(){ if(bytes<(opt.mem||360)*1e6) return; const L=[...T.values()].filter(t=>t.t&&frame-t.last>90).sort((a,b)=>a.last-b.last); for(const t of L){ if(bytes<(opt.mem||360)*8e5) break; gl.deleteTexture(t.t);bytes-=t.sz;T.delete(t.n) } }
 export const stats=()=>({bytes,tex:T.size,calls,n:drawn});

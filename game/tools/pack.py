@@ -33,7 +33,9 @@ def one(i):
     if m.get('kind')=='tile' or m.get('tile') or (k in 'tw' and i not in('w05','w07','w08')):
         im=im.convert('RGB')
         if not real: im=seam(im.crop((0,0,min(im.size),min(im.size))))
-        im=flat(im.resize((512,512),Image.LANCZOS),.55 if i in('t24','t34','t35','t27','t30','t31','t32') else .9); save(im,i+'.webp',86); e['tile']=1; e['a']=[int(x) for x in np.asarray(im).reshape(-1,3).mean(0)]
+        im=flat(im.resize((512,512),Image.LANCZOS),.55 if i in('t24','t34','t35','t27','t30','t31','t32') else .9)
+        if i=='t38': a=np.asarray(im).astype(float); im=Image.fromarray(np.clip((a-a.mean((0,1)))*.22+np.array([134,133,130]),0,255).astype('uint8'))  # polished concrete, not blotchy
+        save(im,i+'.webp',86); e['tile']=1; e['a']=[int(x) for x in np.asarray(im).reshape(-1,3).mean(0)]
         return e,None
     im=im.convert('RGBA'); e['cx']=round(m.get('ox',0),3); e['cy']=round(-m.get('oy',0),3); pl=PL.get(i)
     if pl: e['pl']=[[x,-y] for x,y in pl]
