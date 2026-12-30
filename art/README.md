@@ -14,6 +14,7 @@ python3 run_all.py px=400 'v*'   # quick previews of the vehicles into out/p/
 python3 ui/ui.py && node ui/shot.js 2 "$PWD/out/U"   # phone, logos and on-screen display
 python3 page/build.py            # builds the gallery page in page/
 python3 sprites.py               # cut-outs and shadows for the map creator into spr/
+python3 anim.py 'n*' 'k*'        # walking, running, carrying and swimming people, walking pets
 python3 pub.py                   # collects them with manifest.json (folder: $SPRITES, or out/sprites/)
 ```
 
@@ -40,6 +41,8 @@ python3 pub.py                   # collects them with manifest.json (folder: $SP
 ## Cut-outs for the map creator
 
 `spr/ID.webp` is the object on a transparent background, `spr/ID.shadow.webp` its shadow for eight sun directions (4 by 2 cells, starting with the sun in the upper left and turning 45 degrees counterclockwise each step), and `spr/ID.json` its size in meters. Textures are saved as tiles that repeat without a seam.
+
+Vehicles are drawn in neutral grey with `ID.mask.webp`, whose alpha is the share of paint in each pixel: `pixel = base*(1-a) + base*a*color/#d2d4d6`. `paint.py` lists realistic colors for each model. Moving people are 8 frames in one row, and the player also has masks (red skin, green top, blue pants) and separate hair and hats. `even.py` takes the large light and dark patches out of the ground tiles. `pub.py` adds the outline (`plan`) and front `door` of each building.
 
 `vehicles.json` holds the agreed vehicle names and is a copy of `docs/vehicles.json`. v27 and v38 are retired. Numbers are never reused.
 

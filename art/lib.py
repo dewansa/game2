@@ -257,7 +257,7 @@ def hfmat():
     L.new(a.outputs['Alpha'],b.inputs['Coat Weight']); b.inputs['Coat Roughness'].default_value=.03
     L.new(e.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1
     t=N.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value=(.72,.76,.76,1); g=N.new('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value=.02
-    fr=N.new('ShaderNodeFresnel'); fr.inputs[0].default_value=1.4; q=N.new('ShaderNodeMixShader'); L.new(fr.outputs[0],q.inputs[0]); L.new(t.outputs[0],q.inputs[1]); L.new(g.outputs[0],q.inputs[2])
+    fr=N.new('ShaderNodeFresnel'); gn=N.new('ShaderNodeNewGeometry'); mr=N.new('ShaderNodeMapRange'); mr.inputs[3].default_value=1.4; mr.inputs[4].default_value=1/1.4; L.new(gn.outputs['Backfacing'],mr.inputs[0]); L.new(mr.outputs[0],fr.inputs[0]); q=N.new('ShaderNodeMixShader'); L.new(fr.outputs[0],q.inputs[0]); L.new(t.outputs[0],q.inputs[1]); L.new(g.outputs[0],q.inputs[2])
     x=N.new('ShaderNodeMixShader'); L.new(s.outputs[2],x.inputs[0]); L.new(b.outputs[0],x.inputs[1]); L.new(q.outputs[0],x.inputs[2]); L.new(x.outputs[0],N['Material Output'].inputs[0]); return m
 def hf(X,Y,Z,inside,F,zlow=.13):
     ny,nx=X.shape; i=np.arange(nx*ny).reshape(ny,nx)

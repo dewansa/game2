@@ -96,7 +96,7 @@ up('v03',color='#c4501c',creases=[(.42,.4,.46,1.25,.05,.05)],vents=[([(.30,.62),
 up('v04',lights=[([(.60,.10),(.92,.16),(.96,.46),(.90,.50),(.80,.30),(.60,.26)],'#dfe6ea',0)],creases=[(.36,.35,.40,1.3,.05,.035),(.70,.4,.74,1.3,.04,.02)],color='#8f1a1c')
 def chiron(B):
     # C-shaped line: light blue nose, dark tail; one spine from the hood over the roof to the tail
-    A,T=B.A,B.T; hw=B.W/2; ng=(1-B.F['glass'])*(B.F['coat']>.9); c=np.hypot((A-hw*1.02)/.62,(T-2.62)/1.02); m=aa(np.maximum(T-3.42,1-c)*.4,.01)*ng*(B.F['col'].sum(-1)>.05); B.put(m,'#0b1a3c',.13,.35,1)
+    A,T=B.A,B.T; hw=B.W/2; ng=(1-B.F['glass'])*(B.F['coat']>.9); c=np.hypot((A-hw*1.02)/.62,(T-2.62)/1.02); m=aa(np.maximum(T-3.42,1-c)*.4,.01)*ng*(B.F['col'].sum(-1)>.05); B.put(m,'#121418',.13,.35,1)
     sp=np.where((T>.55)&(T<4.3),A,9); B.Z+=.022*np.exp(-(sp/.018)**2)*(1-B.F['glass']); B.put(aa(.014-sp)*(T>3.3),'#c8ccd2',.1,1,0)
     B.line(np.where(np.abs(T-2.62)<1.02,np.abs(c-1)*.6,9),.012,.012,.8)
 up('v05',color='#2f7fd0',metal=.35,cut=chiron,stripes=None,lights=[([(.56,.34),(.90,.60),(.93,.74),(.56,.47)],'#eef3f6',0)],tails=[([(-.1,-.075),(.93,-.12),(.94,-.155),(-.1,-.11)],'#d00a10',0)],vents=[([(.20,.60),(.40,.66),(.36,.80),(.20,.74)],'black'),([(-.1,3.12),(.30,3.12),(.24,3.95),(-.1,4.0)],'louver')],creases=[(.50,.8,.70,1.6,.05,.03)],spoiler=(4.40,.95,.80,.20,'carbon'))

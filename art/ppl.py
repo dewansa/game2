@@ -70,6 +70,19 @@ POSE=dict(stand=dict(e=((-.235,-.035,1.14),(.235,-.035,1.14)),w=((-.245,.05,.90)
  phone=dict(e=((-.245,.0,1.10),(.245,-.0,1.10)),w=((-.115,.205,1.125),(.085,.195,1.13)),k=((-.10,.03,.5),(.10,.03,.5)),a=((-.11,-.01,.09),(.11,-.01,.09)),fr=(8,-8)),
  swim=dict(e=((-.31,-.10,1.14),(.29,-.10,1.66)),w=((-.29,-.02,.88),(.17,.02,1.90)),k=((-.10,-.06,.5),(.10,.05,.5)),a=((-.11,-.10,.12),(.11,.02,.10)),fr=(8,-8)),
  sit=dict(e=((-.27,.12,1.12),(.27,.12,1.12)),w=((-.16,.36,1.12),(.16,.36,1.12)),k=((-.11,.46,.55),(.11,.46,.55)),a=((-.12,.50,.09),(.12,.50,.09)),fr=(4,-4)))
+def gait(ph,kind='walk'):
+    "one moment of a stride; ph runs from 0 to 1. Feet stand still on the ground while the body passes over them"
+    A,lift,lean,arm=(.30,.10,0,.27) if kind=='walk' else (.44,.34,.09,.34) if kind=='run' else (.24,.07,0,0)
+    a=[];k=[];e=[];w=[]
+    for i,s in enumerate((-1,1)):
+        t=(ph+.5*i)%1; st=.5 if kind!='run' else .4
+        if t<st: y=A*(1-2*t/st); z=.09; b=0
+        else: u=(t-st)/(1-st); y=-A*math.cos(math.pi*u); b=math.sin(math.pi*u); z=.09+lift*b*(1.25-.5*u)
+        a.append((s*.105,y-.03,z)); k.append((s*.10,y*.42+.05+(.16 if kind!='run' else .30)*b,.50+.10*b)); c=math.cos(2*math.pi*t)
+        if kind=='carry': e.append((s*.27,.03,1.12)); w.append((s*.20,.28,1.02))
+        elif kind=='run': e.append((s*.275,-.05-.19*c,1.20+.03*c)); w.append((s*(.215-.03*c),.10-arm*c,1.12-.12*c))
+        else: e.append((s*.262,-.035-.13*c,1.155)); w.append((s*(.245-.015*max(-c,0)),.02-arm*c,.96+.05*abs(c)))
+    return dict(e=e,w=w,k=k,a=a,fr=(5,-5),lean=lean)
 def held_phone(sk):
     "phone resting in the right palm in front of the chest, screen tilted up to the face, thumb over the edge"
     M=Matrix.Translation((.018,.292,1.205))@Matrix.Rotation(math.radians(8),4,'Z')@Matrix.Rotation(math.radians(24),4,'X'); a=set(bpy.data.objects); itm_phone(0,0)
@@ -87,7 +100,7 @@ def person(pose='stand',skin=1,hr=('short','black'),top='#5a3a8a',sleeve='long',
         elif shirtless: O.append(limb(S[i],E,W,[.056*build,.043*build,.028*build]))
         elif sleeve=='short': m_=S[i]*.45+E*.55; O.append(tube(np.linspace(S[i],m_,5),[.064*build,.063*build,.062*build,.062*build,.063*build],None,16)); merge([limb(S[i]*.6+E*.4,E,W,[.045*build,.042*build,.028*build])],sk,.007,4)
         else: merge([limb(S[i],E,W,[.055*build,.043*build,.028*build])],sk,.007,4)
-        hand(W,(W-E) if pose!='phone' else ([-.42,.80,.35] if s>0 else [.80,.55,.45]),sk,s,curl=1.0 if pose in('walk','run','carry','sit') else -.6 if pose=='phone' and s>0 else .8 if pose=='phone' else .3)
+        hand(W,(W-E) if pose!='phone' else ([-.42,.80,.35] if s>0 else [.80,.55,.45]),sk,s,curl=1.0 if pose in('walk','run','carry','sit','gait') else -.6 if pose=='phone' and s>0 else .8 if pose=='phone' else .3)
         if pose=='phone' and s>0: held_phone(sk)
     merge(O,tm,.009,5,noise=.010 if not shirtless else 0)
     if collar: ring(0,ln+.004,1.468,.060,.013,cloth(collar),sy=1.1)
@@ -193,16 +206,21 @@ for i,(t,s,k) in enumerate(NPF()):
     N_(f'n{20+i}',t,s,1.45 if ps=='run' else 1.25,None,{'Beachgoer':'sand','Farmer':'field2','Mechanic':'garage','Jogger':'pave'}.get(t,'pave'))(f)
 G['field2']=lambda:tex('dirt',1.2)
 # ---- pets
-def pet(kind,coat,c=1.0,ear='up',tail='up',fur=.013,n=120000,snout=.10,fat=1.0,leg=.3,L=.62,headr=.075,curly=False,seed=3,collar_='#b81c1c',eye='#1a1008'):
+def pet(kind,coat,c=1.0,ear='up',tail='up',fur=.013,n=120000,snout=.10,fat=1.0,leg=.3,L=.62,headr=.075,curly=False,seed=3,collar_='#b81c1c',eye='#1a1008',ph=None):
     z=leg; B=[]; m=mat('#2a2018',.9); w=.105*fat
     B+=[tube(np.c_[np.array([0,.0,.0,.0,.0,0]),np.linspace(-L/2,L/2,6),z+np.array([.03,.04,.03,.04,.06,.08])],np.array([.055,.098,.086,.094,.112,.080])*fat*(L/.62)**.6,None,20),tube([[0,L/2-.03,z+.08],[0,L/2+.09,z+.19]],[.078*fat**.5*(L/.62)**.5,.058*(L/.62)**.5],None,16)]
     hc=np.array([0,L/2+.14*(L/.62)**.6,z+.24*(L/.62)**.4]); hr_=headr; B+=[soft(hc[0],hc[1]-.01,hc[2]-hr_,2*hr_,2.1*hr_,1.8*hr_,None,.95),tube([[0,hc[1]+hr_*.6,hc[2]-.018],[0,hc[1]+hr_*.7+snout,hc[2]-.034]],[hr_*.62,hr_*.40],None,14)]
     for s in(-1,1):
-        for y in(-L*.38,L*.34): B.append(tube([[s*w*.72,y,z],[s*w*.8,y+.02,z*.5],[s*w*.8,y+.01,.03],[s*w*.8,y+.05,.02]],[.05*fat,.032,.026,.026],None,10))
+        for y in(-L*.38,L*.34):
+            f=u=0
+            if ph is not None: # diagonal legs move together
+                t=(ph+(.5 if (s>0)==(y>0) else 0))%1; f=L*.19*(1-4*t) if t<.5 else -L*.19*math.cos(2*math.pi*(t-.5)); u=.22*leg*max(0,math.sin(2*math.pi*(t-.5))) if t>=.5 else 0
+            B.append(tube([[s*w*.72,y,z],[s*w*.8,y+.02+f*.45,z*.5+u*.6],[s*w*.8,y+.01+f,.03+u],[s*w*.8,y+.05+f,.02+u]],[.05*fat,.032,.026,.026],None,10))
         if ear=='up': B.append(tube([[s*hr_*.62,hc[1]-.022,hc[2]+hr_*.45],[s*hr_*.86,hc[1]-.035,hc[2]+hr_*1.35]],[hr_*.36,.008],None,8))
         if ear=='flop': B.append(soft(s*hr_*1.12,hc[1]-.03,hc[2]-hr_*.85,hr_*.55,hr_*1.05,hr_*1.5,None,.9,rot=s*14))
     t=np.linspace(0,1,14); tl=.34*(L/.62)
     T_=dict(up=np.c_[.05*np.sin(t*3),-L/2-.03-tl*.75*np.sin(t*1.6),z+.06+tl*.55*t**1.5],curl=np.c_[.05*np.sin(t*5),-L/2-.02-.10*np.sin(t*4),z+.08+.14*np.sin(t*2.4)],long=np.c_[.13*np.sin(t*4.2)*t,-L/2-.02-tl*t,z+.05-.10*np.sin(t*2)],stub=np.c_[0*t,-L/2-.02-.05*t,z+.08+.02*t])[tail]
+    if ph is not None: T_[:,0]+=.055*np.sin(2*math.pi*ph-1.2*t)*t
     B.append(tube(T_,np.interp(t,[0,.5,1],[.026,.03 if tail!='long' or kind=='dog' else .021,.012])*(1.5 if fur>.022 else 1),None,10)); o=merge(B,m,.009,5)
     dg=bpy.context.evaluated_depsgraph_get(); ev=o.evaluated_get(dg).to_mesh(); V=np.empty(len(ev.vertices)*3,np.float32); ev.vertices.foreach_get('co',V); V=V.reshape(-1,3); Nn=np.empty(len(ev.vertices)*3,np.float32); ev.vertices.foreach_get('normal',Nn); Nn=Nn.reshape(-1,3); up_=np.where(Nn[:,2]>-.3)[0]
     q=np.random.default_rng(seed); i=q.choice(up_,n); P0=V[i]+q.normal(size=(n,3))*.004; N1=Nn[i]; onhead=P0[:,1]>hc[1]-.08; back=np.tile([0,-1.,-.12],(n,1)); back[onhead]=np.c_[(P0[onhead,0])*4,-.8+0*P0[onhead,0],0*P0[onhead,0]]; tan=back-N1*np.sum(back*N1,1)[:,None]; tan/=np.linalg.norm(tan,axis=1)[:,None]+1e-6; ln=fur*q.uniform(.6,1.2,n)*np.where(P0[:,1]>hc[1]+hr_*.5,.35,1); t=np.linspace(0,1,5)

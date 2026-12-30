@@ -29,15 +29,49 @@ SKY=(.39,.457,.672,1)
 def plainsky(sc):
     "even sky light, about as strong as the photographed sky: five times faster for shadows"
     nt=sc.world.node_tree; nt.nodes.clear(); o=nt.nodes.new('ShaderNodeOutputWorld'); b=nt.nodes.new('ShaderNodeBackground'); nt.links.new(b.outputs[0],o.inputs[0]); b.inputs[0].default_value=SKY; b.inputs[1].default_value=.75
+import cars as _cars, paint
+LITE,DARK='#d2d4d6','#2a2b2c'; _hex=lib.hexc; _car=_cars.car; CAP={}
+_person=ppl.person
+def recolor(P,to):
+    "draw everything that has the paint color P in another color"
+    patch_all('hexc',(lambda h:_hex(to if isinstance(h,str) and P and h.lower()==P.lower() else h)))
+def spycar(**k):
+    if not CAP: CAP.update(k)
+    if 'color' in k and CAP.get('_p')=='find': raise LookupError(k['color'])
+    return _car(**k)
+def own_color(i):
+    "the paint color the model was drawn with"
+    if i not in paint.COL: return None
+    if i=='v51': return '#a8431f'
+    CAP.clear(); CAP['_p']='find'; patch_all('car',spycar)
+    try: reset(); S[i]['fn']()
+    except LookupError as e: return e.args[0]
+    finally: CAP.clear()
+def lamps(i,W,H):
+    "lamp centers, meters from the picture center, x to the right and y down"
+    k=CAP; L=k.get('L',H); hw=k.get('W',W)/2; b=k.get('bumpd',(.1,.1)); top=-H/2+(b[0] if b else 0)*.8; bot=H/2-(b[1] if b else 0)*.8
+    def c(q,fb):
+        try: p=np.array(q[0][0],float); p=p[p[:,0]>.3]; return abs(p[:,0].mean())*hw,abs(p[:,1].mean())
+        except Exception: return fb
+    x,y=c(k.get('lights'),(.72*hw,.15)); u,v=c(k.get('tails'),(.8*hw,.12))
+    if i in('v49','v50','v51','v52','v53','v60') or not k: head=[]; u,v=1.0,.05
+    else: head=[[-round(x,3),round(top+y,3)],[round(x,3),round(top+y,3)]]
+    return dict(head=head,tail=[[-round(u,3),round(bot-v,3)],[round(u,3),round(bot-v,3)]])
 def obj(i):
-    d=S[i]; cat=d['cat']; t=time.time(); reset(); setup(d.get('samples',12),exposure=.12); sun(el=57,e=3.8); patch_all('plane',plane); patch_all('fill',nop)
+    P=own_color(i) if S[i]['cat'] in('cars','trucks') else None
+    try: _obj(i,P)
+    finally: patch_all('hexc',_hex); patch_all('car',_car)
+def _obj(i,P=None):
+    d=S[i]; cat=d['cat']; t=time.time(); reset(); setup(d.get('samples',12),exposure=.12); sun(el=57,e=3.8); patch_all('plane',plane); patch_all('fill',nop); CAP.clear(); patch_all('car',spycar); recolor(P,LITE)
     sv=None
     if cat in('homes','commercial'):
-        for n in('car_at','lines','walk','wheelstop','tire' if 0 else 'cars'): patch_all(n,nop)
+        for n in('car_at','lines','walk','wheelstop','container','cars'): patch_all(n,nop)
         sv={k:v['fn'] for k,v in S.items() if k[0] in 'vb'}
         for k in sv: S[k]['fn']=nop
+    if i[0]=='n' and int(i[1:])>=20: ppl.person=(lambda pose='stand',**k:_person('stand' if pose in('walk','run','phone') else pose,**k))
     try: d['fn']()
     finally:
+        ppl.person=_person
         if sv:
             for k,f in sv.items(): S[k]['fn']=f
     lo,hi=bounds(d); lim=np.array([d['w'],d['h']])*(.5 if cat in('rooms','floorplans') else .85); a=np.maximum(lo[:2],-lim+[d.get('cx',0),d.get('cy',0)]); b=np.minimum(hi[:2],lim+[d.get('cx',0),d.get('cy',0)])
@@ -59,6 +93,14 @@ def obj(i):
     sh.save(f'{OUT}/{i}.shadow.webp',quality=80,method=5,alpha_quality=80); os.remove(p); os.remove(q)
     title,sub=NAMES.get(i,(d['title'],d.get('sub','')))
     meta(i,title=title,cat=cat,sub=sub,kind='object',front='up' if cat in UP else 'down',file=i+'.webp',w=round(w,3),h=round(h,3),ppm=round(ppm,2),height=round(ht,2),shadow=i+'.shadow.webp',sw=round(side,3),sh=round(side,3),ox=round(cx,4),oy=round(cy,4))
+    if cat in('cars','trucks'):
+        al=np.asarray(im)[...,3]>128; wd=al.sum(1); wd=wd[wd>0]; J=json.load(open(f'{OUT}/{i}.json')); J.update(body=[round(h,3),round(float(np.median(wd))/ppm,3)],**lamps(i,w,h))
+        if P:
+            reset(); setup(d.get('samples',12),exposure=.12); sun(el=57,e=3.8); recolor(P,DARK); d['fn'](); ground(); q=f'{TMP}/{i}.d.png'; shoot(q,A.shape[1]/ppm,A.shape[0]/ppm,max(A.shape[:2]),c[0],c[1],transparent=True,top=200)
+            B=np.array(Image.open(q).convert('RGBA'))[y0:y1,x0:x1]; os.remove(q); a_=(A[y0:y1,x0:x1,:3]/255.)**2.2; b_=(B[...,:3]/255.)**2.2; ca,cd=(np.mean(_hex(v)) for v in(LITE,DARK)); m=np.clip((a_-b_).mean(-1)*ca/(ca-cd)/np.maximum(a_.mean(-1),.004),0,1); m=np.where(m<.10,0,np.clip(m*1.12,0,1))
+            M=np.zeros(B.shape,np.uint8); M[...,:3]=255; M[...,3]=m*A[y0:y1,x0:x1,3]; Image.fromarray(M).save(f'{OUT}/{i}.mask.webp',quality=90,method=5,alpha_quality=95)
+            cl=[P.lower()]+[x for x in paint.COL[i]]; J.update(mask=f'{i}.mask.webp',colors=list(dict.fromkeys(cl))[:10])
+        json.dump(J,open(f'{OUT}/{i}.json','w'))
     print('OK',i,round(time.time()-t,1),'EDGE' if edge else '',f'{w:.1f}x{h:.1f}',flush=True)
 def meta(i,**k): json.dump(k,open(f'{OUT}/{i}.json','w'))
 try: NAMES={k:(v['label'],S[k].get('sub','') if k in S else '') for k,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/vehicles.json')).items() if 'label' in v}
@@ -101,7 +143,7 @@ if __name__=='__main__':
     if '-f' not in a: ids=[i for i in ids if not os.path.exists(f'{OUT}/{i}.json')]
     if sh: ids=ids[int(sh[0])::int(sh[1])]
     bpy.context.scene.render.threads_mode='FIXED'; bpy.context.scene.render.threads=int(os.environ.get('TH',1 if sh else 4))
-    KEEP={n:getattr(m,n) for m in MODS for n in('car_at','lines','walk','wheelstop','cars') if hasattr(m,n)}
+    KEEP={n:getattr(m,n) for m in MODS for n in('car_at','lines','walk','wheelstop','container','cars') if hasattr(m,n)}
     for i in ids:
         for n,f in KEEP.items(): patch_all(n,f)
         try: tile(i) if is_tile(i) else obj(i)

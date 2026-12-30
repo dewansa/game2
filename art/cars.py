@@ -195,7 +195,7 @@ def car(L=4.7,W=1.82,H=1.45,color='#7a1f1f',cowl=1.45,wt=2.15,rt=3.3,rb=3.95,pro
     if era>=1990 if sheen is None else sheen: sheen_()
     # interior
     if interior:
-        y0_=cowl; y1_=min(rb,L-.25); box(0,Y((y0_+y1_)/2),.28,W*.8,y1_-y0_,.06,mat('#0d0d0e',.9),.0)
+        y0_=cowl; y1_=min(rb,L-.25); box(0,Y((y0_+y1_)/2),.28,2*.93*float(w[(T[:,0]>y0_)&(T[:,0]<y1_)].min()),y1_-y0_,.06,mat('#0d0d0e',.9),.0)
         sm=mat(seat,.6,bump=.1); dm=mat(dash,.55)
         soft(0,Y(cowl+.33),belt-.28,W*.8,.56,.26,dm,.25); 
         box(0,Y(cowl+1.35),.4,.2,1.1,.28,dm,.04)
