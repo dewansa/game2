@@ -4,9 +4,10 @@ A realistic, top-down life simulator set in El Capitan, a city by the coast. You
 
 **How to read this spec**
 
-- Plain text is what the seven handwritten pages say, or show in a drawing.
+- Plain text is what the nine handwritten pages say, or show in a drawing.
 - 💡 marks a suggestion that is **not** on the pages. Each one is used unless you change it.
 - The original pages are in [`pages/`](pages/). The number at the end of a heading, such as (p4), is the page it came from.
+- Pages 8 and 9 came later, after the first art round. Where they differ from pages 1 to 7, the newer pages win.
 
 **Contents**
 
@@ -45,18 +46,15 @@ You only need to answer the ones you disagree with, by letter and number, for ex
 | A6 | "Available only w/ job" sits under the phone's camera, but its arrow points to the bank. | **Loans** need a job. The camera is always available, because RideLift needs it before you have that job. |
 | A7 | "Super rare" has arrows from the 80s and 70s supercars. A third arrow, from the 90s supercar, runs off to the side. | All three are super rare. |
 | A8 | EZmove shows both `.com` and `.org`. | `www.ezmove.com`. |
-| A9 | Houses: make about 10 with interiors, and "the rest you can make with your own interior, or make them un-enterable". | I make about 10 buyable houses with finished interiors. In the map creator, you choose for every other building: design an interior, or lock it. |
 | A10 | The hunger icon looks like a globe. | An apple icon. |
 | A11 | Steam should show "when cold", but there is no cold weather in the list. | Nights, sunrises and rainy days are cold enough for steam. No snow. |
 | A12 | Planes and helicopters are in the sound list, but not in the vehicle list. | They fly over as sound and a moving shadow. You can't fly them. |
-| A13 | The 90s sedan says "e.g. Crown Vic". | All cars are original designs inspired by their era, with no real brand names or badges. |
 
 ### B. Not on the pages, needed to build it
 
 | # | Question | What I will do |
 |---|---|---|
 | B1 | How do you play on a phone screen? | Touch controls, listed in [Controls](#8-controls). |
-| B2 | How is a job you typed in the map creator "fulfilled"? | The creator saves your text with the map. I then build the job, and you test it. See [Typed jobs](#typed-jobs). |
 | B3 | How are realistic sprites made? | 3D models rendered from straight above. See [How the art is made](#how-the-art-is-made). |
 | B4 | Can the art use free photo-scanned materials, such as real asphalt and grass? | Yes, on models made for this game. Realism is much harder without them. |
 | B5 | How much money do you start with? The drawing shows $92,012. | $500. The drawing is treated as an example from later in the game. |
@@ -69,6 +67,26 @@ You only need to answer the ones you disagree with, by letter and number, for ex
 | B12 | How does owning a business work? | You buy the building, assign $ vehicles as its fleet, and earn money each game day. |
 | B13 | Is it multiplayer? | No, one player. |
 | B14 | How is progress saved? | Automatically, in the browser on that device. It does not move between devices in the first version. |
+
+### C. From pages 8 and 9
+
+| # | What the page says | What I will do |
+|---|---|---|
+| C1 | Land Rover becomes "Rover". Rover was itself a real car brand. | Keep **Rover**, as you wrote it. If you want every name to be made up, "Rovan" would fit. |
+| C2 | "Orion" is black, and the screen is also "day-time ambient". Black can't be read on a night background. | Black by day, white at night. |
+| C3 | The 10s **midsize** pickup is based on a Silverado, which is a full-size truck. | Full-size, like the Silverado. |
+| C4 | The Ranger Raptor has "(19')" beside it. | The shape of a 2019 Ranger, with a year from the 2020s. |
+| C5 | The 10s city bus has "???" and then "International". | It is a **National**, like the school bus. |
+| C6 | No base is given for the ambulances and the fire truck. | The ambulances use the 90s and 20s vans, and the fire truck is a National. |
+| C7 | No roof icon on "school houses". | I read it as schools **and** houses. Neither gets an icon. |
+
+### Settled
+
+| # | Answer from pages 8 and 9 |
+|---|---|
+| A9 | Homes the player can buy start as an empty floor plan. You add the inner walls and items. |
+| A13 | Vehicles look more or less like the real cars, with swapped brand names and invented models. |
+| B2 | You select any object and type a description, and it gets built from that. |
 
 ---
 
@@ -88,11 +106,11 @@ The game runs in a web browser, with phone support.
 2. **Map creator.** I don't make the map. I make the tool that you build it with.
 3. **The game.** Built once your map is finished, with plenty of detail.
 
-💡 The art check starts with one scene: page 1, redrawn as the real game would look. It contains a trailer, fence, dirt, plants, crate, person and pickup, so it settles the style before I make hundreds of sprites.
+**Where this stands (December 30):** the first art round was called "super-realistic, and good", with a list of [changes](#changes-after-the-first-art-round). The map creator is being built now, alongside those changes.
 
 ## 4. Look and art
 
-*(p1, p3, p6, p7)*
+*(p1, p3, p6, p7, p8)*
 
 This is the top demand in the spec: **maximally realistic graphics. It has to look literally like real life.**
 
@@ -119,6 +137,19 @@ These differences are read from the two drawings.
 | Pickup with real proportions, a glass windshield and lit tail lights | Narrower pickup with bright blue glass |
 | The hint sits on a soft shadow | The hint is bare text |
 
+### Changes after the first art round
+
+*(p8)*
+
+![Page 8](pages/page-8-fixes-map-creator-orion.jpg)
+
+1. **Vehicles.** They need more personality. Older cars should look old, and newer ones shinier and smoother. Headlights and taillights look bad next to everything else and need fixing. Names follow the [vehicle list](#12-vehicles).
+2. **People.** One female haircut seems to give people a triangular forehead. The page has a small sketch of the hair seen from above. The way people hold a phone looks odd.
+3. **Houses and interiors.** Homes the player can buy get a floor plan only. Add more "NPC" buildings without interiors. Interiors for commercial buildings are missing and should be added.
+4. **Roof markings.** Text on a roof saying what the building is looks out of place. Use a simple, modern icon instead, and none on buildings that don't need one, such as schools and houses. Those buildings stay in the game.
+5. **Bookshelf.** It looks as if it has fallen over and faces the sky. It should stand upright, seen from above.
+6. **Road textures.** Patched roads are all right, but need more refinement.
+
 ### Required effects
 
 Footprints in sand, wet footprints after stepping in water, cars that are cleaner after rain, realistic door closing, puddles in rain, grass that sways in the wind, steam from exhausts and chimneys when cold, and more like these.
@@ -135,14 +166,14 @@ Footprints in sand, wet footprints after stepping in water, cars that are cleane
 
 ### How the art is made
 
-💡 The suggested method:
+💡 The method, used for the first art round:
 
 1. Model each object in 3D in Blender, to real-world size.
 2. Cover it with photo-scanned materials that are free for any use, from [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license).
 3. Render it from exactly above, so that every sprite has the same angle and scale.
 4. Export extra layers for each sprite, so that the sun, headlights and rain change it live in the game.
 
-This keeps hundreds of sprites consistent. AI image generation tends to vary in angle, scale and lighting from one picture to the next, so it is the backup. The method has not been tested yet. The first art sample will test it.
+This keeps hundreds of sprites consistent. AI image generation tends to vary in angle, scale and lighting from one picture to the next, so it is the backup.
 
 ## 5. Sound
 
@@ -171,7 +202,7 @@ Sound is also **fully realistic**. Character dialogue is not needed.
 
 Plays when the game starts.
 
-1. "An **Orion** company…" with its round logo, then "**LL Games** (LeoLia) presents…". The LL logo is white or black letters on a dark green or light green circle.
+1. "**Orion Games** presents…" (p8). The logo is a green circle with a dark green rounded rectangle inside. "Orion" is black and "Games" is purple. This replaces the LL Games screen on page 4.
 2. The large **HLS PRO** logo with "Hyper Life Simulator". "PRO" is bigger and bolder than drawn.
 
 Background and colors follow the time of day in the game. Sunset counts as night.
@@ -190,7 +221,7 @@ A letter is shown first:
 >
 > You're here, in El Capitan. It's a nice city by the coast, lots of opportunities, get a nice job, but an old trailer park isn't all too bad! So work your way up, get a house, make a business, and thrive in this world!
 >
-> – LL Games
+> – Orion Games
 
 Then **Customize Character**: Skin Color, Hair, Clothes, Accessories and Gender on the left, the choices in the middle, and a preview at the bottom right. It is available at all times, not only at the start.
 
@@ -203,6 +234,8 @@ Then **Customize Character**: Skin Color, Hair, Clothes, Accessories and Gender 
 ### Exploration clouds
 
 On the map and in the entering preview, unexplored areas are covered by clouds. Everything that has been visible on the player's minimap becomes explored. Sunny weather does **not** remove these clouds.
+
+💡 The letter on page 4 is signed "LL Games". It becomes Orion Games, to match page 8.
 
 ## 7. On-screen display
 
@@ -300,29 +333,153 @@ You wake at a random moment during or after sunrise. For when you can fall aslee
 
 ## 12. Vehicles
 
-*(p5)*
+*(p5, p8, p9)*
 
 ![Page 5](pages/page-5-time-vehicles-map-creator.jpg)
 
+![Page 9](pages/page-9-vehicle-bases-names.jpg)
+
 **Marks:** 🚨 also a police version. 💵 also usable for businesses, for example as a fleet. 🚪 also a coupe version. A vehicle with both 🚨 and 💵 means you can work as a police officer.
 
-There are 53 vehicles and 5 trailers.
+Each vehicle looks more or less like a real car from its era. Its brand is swapped for the name on page 9, its label is a year from the decade instead of "2000s sedan", and it carries no real badges.
 
-| Group | Vehicles |
-|---|---|
-| **Pickups** (4) | **80s creaky pickup: the player's first car** · 2000s dually · 20s offroad compact · 10s midsize 💵 |
-| **Super and GT cars** (6) | 20s hypercar · 10s supercar · 90s GT car · 90s, 80s and 70s supercars (super rare) |
-| **Muscle cars** (4) | 90s muscle car · 70s muscle car · 2010s muscle car · 60s pony car |
-| **Sedans** (8) | 90s 🚨💵 · 2000s 🚪🚨💵 · 2010s 🚪🚨💵 · 50s old · 70s old · 80s compact 🚪 · 20s luxury 🚪 · 2020s sporty 🚪 |
-| **SUVs** (5) | 2000s big 3-row 🚨💵 · 10s compact 🚨💵 · 20s luxury · 90s big 3-row · 70s luxury |
-| **Vans and box trucks** (5) | 90s truck 💵 · 10s truck 💵 · 90s van 💵 · 90s passenger van 💵 · 20s van / passenger van 💵 |
-| **RVs, can be bought** (2) | 20s A-class · 90s C-class |
-| **Semi trucks** (3) | 80s vintage · 2000s day cab 💵 · 20s full cab 💵 |
-| **Emergency** (3) | 90s van ambulance 💵 · 20s van ambulance 💵 · 90s fire truck (NPC only, no job) |
-| **Buses** (3) | 90s school bus 💵 · 10s city bus 💵 · 20s coach 💵 |
-| **Water** (10) | Jet ski · sport jet ski · fishing boat · small boat · small sports boat · mid-size long sports boat · tourist ferry 💵 · small ambulance boat 💵 · 20s luxury yacht · 90s luxury yacht |
+💡 The model names, years and boat names are invented, as page 9 asks. The same list, with the real-world base of each vehicle, is in [`vehicles.json`](vehicles.json), which the art and the map creator use too.
 
-**Trailers** (5): one pickup trailer for cars and boats, which SUVs and vans can tow too, and four semi trailers for liquid, grain, containers and box cargo, all 💵.
+There are 53 vehicles and 6 trailers.
+
+**Pickups** (4)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 80s creaky pickup, **the first car** | 1984 Relco R-150 |  |
+| 2000s dually | 2006 Buffalo Stampede 3500 Diesel |  |
+| 20s offroad compact | 2021 Relco Drifter Talon |  |
+| 10s midsize | 2015 Solstice Ridgeback | 💵 |
+
+**Super and GT cars** (6)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 20s hypercar | 2022 Exotica Zephyrine |  |
+| 10s supercar | 2017 Fuloni 480 GT |  |
+| 90s GT car | 1996 Astrom V7 Tourer |  |
+| 90s supercar | 1993 Exotica EX110 | Super rare |
+| 80s supercar | 1988 Fuloni T40 | Super rare |
+| 70s supercar | 1978 Bulloni Cortante | Super rare |
+
+**Muscle cars** (4)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 90s muscle car | 1995 Relco Palomino Sonic 1 |  |
+| 70s muscle car | 1971 Solstice Cabrera |  |
+| 2010s muscle car | 2015 Buffalo Contender |  |
+| 60s pony car | 1967 Relco Palomino Fastback |  |
+
+**Sedans** (8)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 90s | 1996 Relco Regent | 🚨💵 |
+| 2000s | 2004 Crowna Cambria | 🚪💵 |
+| 2010s | 2014 Solstice Zuma | 🚪🚨💵 |
+| 50s old | 1956 Solstice Bel Mar |  |
+| 70s old | 1975 Dominator El Rey |  |
+| 80s compact | 1985 Buffalo Libra | 🚪 |
+| 20s luxury | 2021 Elsor Apparition | 🚪 |
+| 2020s sporty | 2021 Buffalo Hellhorn |  |
+
+**SUVs** (5)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 2000s big 3-row | 2003 Sultan Admiral | 🚨💵 |
+| 10s compact | 2013 Shinta Jinx | 🚨💵 |
+| 20s luxury | 2022 Luxor Karnak |  |
+| 90s big 3-row | 1997 Bombler Klondike |  |
+| 70s luxury | 1976 Rover Highland |  |
+
+**Vans and box trucks** (5)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 90s truck | 1996 Uzusi Hauler | 💵 |
+| 10s truck | 2014 Uzusi Hauler II | 💵 |
+| 90s van | 1998 Bombler Prairie 2500 | 💵 |
+| 90s passenger van | 1998 Bombler Prairie Passenger | 💵 |
+| 20s van, also as Transfer Passenger | 2022 Relco Transfer | 💵 |
+
+**RVs, can be bought** (2)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 20s A-class | 2021 Northstar |  |
+| 90s C-class | 1994 Pinnacle |  |
+
+**Semi trucks** (3)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 80s vintage | 1985 Worthen Longhorn |  |
+| 2000s day cab | 2006 Builton Dayhauler | 💵 |
+| 20s full cab | 2022 Weightcarrier Summit | 💵 |
+
+**Emergency** (3)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 90s van ambulance | 1997 Bombler Prairie Ambulance | 💵 |
+| 20s van ambulance | 2022 Relco Transfer Ambulance | 💵 |
+| 90s fire truck | 1994 National Responder | NPC only, no job |
+
+**Buses** (3)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| 90s school bus | 1995 National Scholar | 💵 |
+| 10s city bus | 2014 National Metroline | 💵 |
+| 20s coach | 2021 Swebo Nordic | 💵 |
+
+**Water** (10)
+
+| Vehicle | Name in the game | Marks |
+|---|---|---|
+| Jet ski | Shiwazaki Splash |  |
+| Sport jet ski | Shiwazaki Razor |  |
+| Fishing boat | Pelican Angler |  |
+| Small boat | Pelican Skiff |  |
+| Small sports boat | Marlin Dart |  |
+| Mid-size long sports boat | Marlin Javelin |  |
+| Tourist ferry | Capitan Queen | 💵 |
+| Small ambulance boat | Rescue Launch | 💵 |
+| 20s luxury yacht | Luxury Yacht |  |
+| 90s luxury yacht | Luxury Yacht Classic |  |
+
+**Trailers** (6)
+
+- One pickup trailer for cars and boats, which SUVs and vans can tow too.
+- Four semi trailers for liquid, grain, containers and box cargo, all 💵.
+- One **semi RV trailer**, which can be bought and lived in.
+
+**Changed on page 9:** the 2000s sedan no longer has a police version, and the 2020s sporty sedan no longer has a coupe version.
+
+**Swapped brands**
+
+| Real brand | In the game | | Real brand | In the game |
+|---|---|---|---|---|
+| RAM / Dodge | Buffalo | | Lamborghini | Bulloni |
+| Ford | Relco | | Ferrari | Fuloni |
+| Chevy | Solstice | | Aston Martin | Astrom |
+| Cadillac | Dominator | | Bugatti | Exotica |
+| Toyota | Crowna | | Isuzu | Uzusi |
+| Land Rover | Rover | | Kenworth | Worthen |
+| GMC | Bombler | | Peterbilt | Builton |
+| Lincoln | Sultan | | Freightliner | Weightcarrier |
+| Nissan | Shinta | | International | National |
+| Lexus | Luxor | | Volvo | Swebo |
+| Rolls-Royce | Elsor | | | |
+
+The C-class RV is named Pinnacle and the A-class RV is named Northstar. Jet skis are Shiwazaki.
 
 Vehicles can be repainted at a paint shop.
 
@@ -367,7 +524,7 @@ The phone opens with C at any time, in cars too. It shows battery, signal and th
 *(p4, p5, p6)*
 
 - The player starts in the old trailer park, with the 80s creaky pickup.
-- About 10 homes can be bought and lived in, each with its own interior. RVs can also be bought and have interiors, but don't count toward the 10.
+- About 10 homes can be bought and lived in, each with its own interior, designed by you in the map creator. RVs and the semi RV trailer can also be bought and have interiors, but don't count toward the 10.
 - **Everything that is yours can be interacted with:** shopping carts, your couch, a pan on the countertop.
 - **You can't take what isn't yours**, such as a neighbor's pot or a lawnmower from a shed.
 
@@ -375,25 +532,28 @@ Jobs that the pages point to: police officer, RideLift driver, and work with the
 
 ## 15. Map creator
 
-*(p5, p6, p7)*
+*(p5, p6, p7, p8)*
 
 A separate tool that you use to build the island the game takes place on. The finished map goes into the game, but **players can't edit the map as part of the game**.
 
 - Place everything: cars, buildings, textures, and all sprites.
 - Design the shape of the island.
-- About 10 buyable houses with separate interiors, and many other buildings, including regular job locations and a paint shop.
-- Design interiors for buildings and RVs, or make buildings un-enterable.
+- About 10 buyable homes. Each starts as an empty floor plan, where you add the inner walls and items.
+- Many other buildings, including regular job locations and a paint shop. "NPC" buildings have no interior and can't be entered.
+- Interiors for commercial buildings, RVs and trailers, including the semi RV trailer.
 - Make neighborhoods, control traffic paths, and choose which NPCs appear there, for example with sliders for car age and for car type and luxury.
 - Many textures: perfect grass, normal grass, dry grass, new road, older road, concrete road, patched road, and more.
-- Create jobs.
+- Many small street things: red curbs, street-name signs, newspaper boxes, mailboxes, and more. The plants are fine as they are.
+- Better custom street design: turns, lanes, and the number of lanes.
+- Select **any** object and type a description for me, to make jobs, NPCs and everything else easier.
 
 💡 It works on a computer and on a phone, though a large map is easier to build on a computer. It has undo, saves as you work, and exports the map as a file that you send me.
 
 ### Typed jobs
 
-You type what to do in the job, and it is "fulfilled" (p7).
+You type what to do in the job, and it is "fulfilled" (p7). You can also select any object and give me a description (p8).
 
-💡 You place a job on a building and describe it in your own words, for example "pick up 5 pizzas and deliver them before they get cold, $20 each". The text is saved with the map. I then build the job from it and you try it out. This has no running cost and lets a job do anything the game can do.
+For example, select the pizza shop and type "pick up 5 pizzas and deliver them before they get cold, $20 each". The text is saved with the map. I then build it and you try it out. 💡 This has no running cost and lets a job do anything the game can do.
 
 The alternative is an AI inside the map creator that builds the job the moment you type it. That needs a paid AI service and a server, and can only combine actions that already exist. It can be added later.
 
