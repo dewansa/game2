@@ -71,7 +71,7 @@ export const GOALS=[
  {id:'all',t:'Find all 40 rubber ducks',s:'The last one is The Golden One.',ok:()=>F().ducks.length>=ducks.length,xp:300,m:5000}];
 const near=(A,min=0)=>{let b=null,bd=1e9;for(const a of A){const d=Math.hypot(a.x-P.x,a.y-P.y);if(d>min&&d<bd){bd=d;b=a}}return b&&[b.x,b.y]};
 // near home first, then downtown, the beach and the fields, so nobody drives back and forth
-const WANT=['dottie','truck','drive','skate','pup','duck','ring','dig','jump','build','kart','song','chef','ice','race','crush','job','trick','drift']; let sorted=0; const order=()=>{ if(sorted)return;sorted=1; const A=WANT.map(id=>GOALS.find(g=>g.id===id)).filter(Boolean),B=GOALS.filter(g=>!A.includes(g));GOALS.length=0;GOALS.push(...A,...B);
+const WANT=['dottie','truck','drive','skate','pup','duck','ring','dig','jump','build','kart','song','tower','chef','ice','race','crush','job','trick','drift']; let sorted=0; const order=()=>{ if(sorted)return;sorted=1; const A=WANT.map(id=>GOALS.find(g=>g.id===id)).filter(Boolean),B=GOALS.filter(g=>!A.includes(g));GOALS.length=0;GOALS.push(...A,...B);
  const set=(id,o)=>{const g=GOALS.find(q=>q.id===id);if(g)for(const k in o)g[k]??=o[k]},my=()=>K.own[0]&&[K.own[0].x,K.own[0].y],who=id=>()=>{const p=U.folk[id]?.p;return p&&[p.x,p.y]};
  const dg={go:()=>detector(true),gl:'Turn it on'}; set('truck',{at:my});set('drive',{at:my});set('dig',dg);set('finds6',dg);set('build',{go:()=>U.phone('build'),gl:'Open the Builder'});set('fish3',{at:who('kai')});set('races3',{at:who('marcus')});
  set('hoops',{at:()=>{const A=[];W.near(0,0,2048,2048,o=>{if(o.hoop)A.push(o)});return near(A)}});set('meet8',{at:()=>near(Object.keys(U.folk).filter(k=>!F().hi[k]&&U.folk[k].p).map(k=>U.folk[k].p))}) };
