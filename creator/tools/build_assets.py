@@ -67,6 +67,7 @@ def one(i):
     if k in 'hcv':
         q=outline(im,w,h)
         if q: e['o']=q
+    if m.get('plan'): e['pl']=[[round(x,2),round(y,2)] for x,y in m['plan']] # outer walls, for the bare floor plan
     p=dict(i=b64(fit(im,MAXPX.get(k,300)))); a=np.asarray(im.resize((32,32))).astype(float); al=a[...,3:]; c=(a[...,:3]*al).sum((0,1))/max(1,al.sum()); e['a']='#%02x%02x%02x'%tuple(int(q) for q in c)
     s=SP+(m.get('shadow') or i+'.shadow.webp')
     if real and os.path.exists(s):
