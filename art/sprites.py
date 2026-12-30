@@ -3,7 +3,7 @@ import sys,os,json,fnmatch,time,types
 from ppl import *
 import lib,reg as _r,nat,com,props,home,ppl
 from reg import S
-import new,fx
+import new,fx,fun
 from PIL import Image
 OUT=HERE+'/spr'; TMP=OUT+'/tmp'; os.makedirs(TMP,exist_ok=True)
 MODS=[m for n,m in sys.modules.items() if isinstance(m,types.ModuleType) and getattr(m,'__file__',None) and os.path.dirname(os.path.abspath(m.__file__))==HERE]+[sys.modules['__main__']]
@@ -42,7 +42,7 @@ def spycar(**k):
 def own_color(i):
     "the paint color the model was drawn with"
     if i not in paint.COL: return None
-    if i=='v51': return '#a8431f'
+    if i in('v51','v62'): return {'v51':'#a8431f','v62':'#c8202b'}[i]
     CAP.clear(); CAP['_p']='find'; patch_all('car',spycar)
     try: reset(); S[i]['fn']()
     except LookupError as e: return e.args[0]
@@ -75,7 +75,7 @@ def _obj(i,P=None):
         if sv:
             for k,f in sv.items(): S[k]['fn']=f
     lo,hi=bounds(d); lim=np.array([d['w'],d['h']])*(.5 if cat in('rooms','floorplans') else .85); a=np.maximum(lo[:2],-lim+[d.get('cx',0),d.get('cy',0)]); b=np.minimum(hi[:2],lim+[d.get('cx',0),d.get('cy',0)])
-    pad=.02*max(b-a)+.01; a-=pad;b+=pad; w,h=b-a; c=(a+b)/2; ppm,mx=PPM[cat]; ppm=min(ppm,mx/max(w,h)); g=ground()
+    pad=.02*max(b-a)+.01; a-=pad;b+=pad; w,h=b-a; c=(a+b)/2; ppm,mx=PPM[cat]; ppm=1000 if i in('p107','p112','p113','k14','k15') else 420 if i in('p110','p111','p114','k16','k17') else ppm; ppm=min(ppm,mx/max(w,h)); g=ground()
     p=f'{TMP}/{i}.png'; shoot(p,w,h,round(max(w,h)*ppm),c[0],c[1],transparent=True,top=200)
     im=Image.open(p).convert('RGBA'); A=np.array(im); ppm=im.width/w; ys,xs=np.where(A[...,3]>6); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1; edge=bool(A[2:-2,[1,-2],3].max()>200 or A[[1,-2],2:-2,3].max()>200)
     im=im.crop((x0,y0,x1,y1)); cx=c[0]+((x0+x1)/2-im.width*0-A.shape[1]/2)/ppm; cy=c[1]-((y0+y1)/2-A.shape[0]/2)/ppm; w,h=im.width/ppm,im.height/ppm

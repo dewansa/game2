@@ -1,6 +1,6 @@
 import sys,os,json,html; A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; sys.path.insert(0,A); os.chdir(A)
 from ppl import *
-import fx,new
+import fx,new,fun
 from reg import S
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor

@@ -26,6 +26,7 @@ python3 pub.py                   # collects them with manifest.json (folder: $SP
 |---|---|---|
 | `veh.py`, `cars.py` | Cars and pickups | v01 to v41 |
 | `veh2.py` | Trucks, buses, trailers, RVs, emergency | v42 to v60 |
+| `fun.py` | Stunt vehicles, birds, puppy, dolphin, toys and surprises | v61 to v63, k12 to k19, p107 to p115 |
 | `boats.py` | Boats | b01 to b10 |
 | `bld.py`, `com.py` | Homes, commercial buildings | h, c |
 | `nat.py` | Textures, water, plants | t, w, g |

@@ -137,6 +137,13 @@ def person(pose='stand',skin=1,hr=('short','black'),top='#5a3a8a',sleeve='long',
     if vest: 
         m=vest if not isinstance(vest,str) else cloth(vest,500,.35); merge([soft(0,ln*.7,1.0,.385*wide*build,.262*build,.44,None,.7),tube([S[0]*[.72,1,1.012],[0,ln-.02,1.437],S[1]*[.72,1,1.012]],[.062*build,.078*build,.062*build],None,16)],m,.009,4)
     if bag: m=cloth(bag,400,.4); soft(0,ln-.215,1.0,.29,.19,.42,m,.35,nz=.006); soft(0,ln-.30,1.03,.22,.07,.2,m,.4); [tube([[s*.10,ln-.13,1.42],[s*.11,ln-.03,1.475],[s*.115,ln+.09,1.40],[s*.125,ln+.11,1.2]],.016,m,8) for s in(-1,1)]
+_person0=person
+def person(pose='stand',kid=None,**k):
+    a=set(bpy.data.objects); _person0(pose,**k)
+    if kid: # a child: smaller, with a head that is a little large for the body
+        bpy.context.view_layer.update(); M=Matrix.Scale(kid,4)
+        for o in bpy.data.objects:
+            if o not in a: o.matrix_world=M@o.matrix_basis
 _mark=[None]
 def _hatobjs(a): return [o for o in bpy.data.objects if o not in a and o.location.length<.2 and not o.modifiers.get('r') and not any(x.name.startswith('leaf') or x.name.startswith("('leaf") for x in o.data.materials) and o.matrix_basis.translation.z<.2 and _low(o)]
 def _low(o): 
@@ -195,7 +202,9 @@ NPF=lambda:[('Police officer','Also a job for you',dict(top='#16203a',pants='#14
 ('Older neighbor','',dict(topm=cloth('#8a7a5a',check=('#5a6a4a',7)),pants='#5a5244',shoe='#3a2a1c',hr=('short','grey'),glasses=True,skin=0)),
 ('Student','',dict(top='#2f6a4a',hood=True,pants='#2a3a58',bag='#c89a2a',hr=('afro','black'),skin=5,pose='walk',wide=.95)),
 ('Farmer','',dict(topm=cloth('#3a5a8a',check=('#d8dce0',8)),pants='#33485e',shoe='#5a3a20',hat=('straw','#d0b070'),build=1.06,skin=2)),
-('Shop cashier','ValueMart',dict(top='#e4e2dc',vest='#1d5aa6',pants='#22242a',hr=('long','red'),wide=.92,skin=0))]
+('Shop cashier','ValueMart',dict(top='#e4e2dc',vest='#1d5aa6',pants='#22242a',hr=('long','red'),wide=.92,skin=0)),
+('Girl, about 11','',dict(top='#e8b020',sleeve='short',pants='#3f5f8c',shoe='#d8465a',hr=('pony','brown'),bag='#7a3fa8',wide=.88,skin=2,kid=.84)),
+('Boy, about 11','',dict(topm=cloth('#2f7ac0',stripe=('#eceae4',9)),sleeve='short',short=True,pants='#5a5f52',shoe='#2f9a5a',hat=('cap','#d8301f'),hr=('short','black'),wide=.92,skin=4,kid=.86))]
 for i,(t,s,k) in enumerate(NPF()):
     k=dict(k); ps=k.pop('pose','stand')
     def f(i=i,ps=ps,t=t):

@@ -1,6 +1,6 @@
 "moving people and pets for the game: python3 anim.py [sh=i/3] ids...  -> spr/ID.walk.webp ... , 8 frames in one row, and ID.anim.json"
 from sprites import *
-import ppl
+import ppl,fun
 CELL=dict(walk=1.3,run=1.7,carry=1.3,swim=2.5,sit=1.7)
 PLAYER=dict(skin='#d9d2cc',hr=('bald','black'),hood=True)
 def player(pose,**k): 
@@ -81,7 +81,10 @@ def go1(i):
                 q=dict(ppl.NPF()[int(i[1:])-20][2]); q.pop('pose',0); ppl.POSE['gait']=ppl.gait(ph,kind); ppl.person('gait',**q)
             return f
         strip(i,'walk',[fr(j/8) for j in range(8)],A=A)
-        if i in('n32','n20'): strip(i,'run',[fr(j/8,'run') for j in range(8)],A=A)
+        if i in('n32','n20','n37','n38'): strip(i,'run',[fr(j/8,'run') for j in range(8)],A=A)
+    elif i in fun.STEP:
+        c=1.3 if i=='k12' else .45 if i=='k14' else .65; strip(i,'walk',[(lambda j=j:fun.STEP[i](ph=j/8)) for j in range(8)],ppm=260 if i=='k12' else 560,c=c,A=A)
+    elif i in('k13','k15','k17','k19'): return
     else:
         P0=ppl.pet; d=S[i]; c=d['h']
         def fr(ph):
