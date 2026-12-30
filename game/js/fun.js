@@ -12,7 +12,8 @@ export function steady(){ let s=null,b,g; return (v,f=800,q=1)=>{ const c=actx()
 export const squeak=()=>{ tone(620,1500,.09,{type:'triangle',v:.16});tone(1400,700,.13,{type:'triangle',v:.13,at:.1}) }; export const tada=()=>[523,659,784,1047].forEach((f,i)=>tone(f,f,.34,{type:'triangle',v:.1,at:i*.09})); export const pip=(f=880)=>tone(f,f,.07,{v:.07});
 // ---------- stars and levels
 export const LV=['New in Town','Curious Cat','Street Explorer','Side Quest Hero','Duck Detective','Local Legend in Training','Wheel Wizard','Treasure Hunter','Neighborhood Star','City Champion','Coast Captain','Big Deal','El Capitan Icon','Living Legend','Hyper Life Pro'];
-export const need=l=>Math.round(60*l+22*l*(l-1)); export const level=()=>{let l=1;while(F().xp>=need(l))l++;return l}; export const title=l=>LV[Math.min(LV.length,l)-1];
+export const need=l=>Math.round(60*l+22*l*(l-1)); U.stars=(n,w)=>xp(n,w||'Nice');
+export const level=()=>{let l=1;while(F().xp>=need(l))l++;return l}; export const title=l=>LV[Math.min(LV.length,l)-1];
 export function xp(n,why){ const a=level(); F().xp+=Math.round(n); const b=level(); if(why)U.pop?.(why,'+'+Math.round(n)+' stars'); if(b>a){ const m=40+b*20; setTimeout(()=>{tada();confetti();banner('Level '+b,title(b),`You got $${m} from the city of El Capitan.`);K.money(m,'Level '+b)},600) } save(); barT=0 }
 U.pop=(a,b)=>{ const h=$('#pop')||el('<div id="pop" class="sh"></div>'); const d=document.createElement('div'); d.innerHTML=`<b>${esc(a)}</b><i>${esc(b||'')}</i>`; h.append(d); while(h.children.length>(O.touch?2:3))h.firstChild.remove(); setTimeout(()=>d.remove(),2600) };
 export function banner(a,b,c){ $('#ban')?.remove(); const e=el(`<div id="ban" class="sh"><b>${esc(a)}</b><span>${esc(b||'')}</span><small>${esc(c||'')}</small></div>`); setTimeout(()=>e.classList.add('off'),3600);setTimeout(()=>e.remove(),4300) }
