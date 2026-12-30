@@ -1,0 +1,2 @@
+// Run after map.mjs: adds the phone booths and leaf piles in more.json to map.json.
+import fs from 'fs'; const d=new URL('.',import.meta.url).pathname,m=JSON.parse(fs.readFileSync(d+'../map.json')); m.objs=m.objs.filter(o=>!/^m\d+$/.test(o.id)); JSON.parse(fs.readFileSync(d+'more.json')).forEach((o,i)=>m.objs.push({id:'m'+i,...o})); fs.writeFileSync(d+'../map.json',JSON.stringify(m)); console.log(m.objs.length)
