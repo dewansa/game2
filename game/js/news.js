@@ -1,0 +1,5 @@
+// A short "what is new" card for people who played an older version. Shown once.
+import * as K from './game.js'; import * as UI from './ui.js'; import * as FN from './fun.js'; import {spot} from './folks.js'; import {G,save} from './state.js';
+const {P,U}=K,NEWS='n2'; let t=0; export const fresh=()=>{G.flags.news=NEWS};
+const go=(id,l)=>()=>{const s=spot(id);if(s){U.gps(s.x,s.y,l);U.say(`Follow the line to ${l}.`)}};
+FN.onTick(dt=>{ if(G.flags.news===NEWS)return; if(P.view0||P.car||K.jobs.cur||P.busy||U.open?.()||document.querySelector('#ph,#home,#cust,#map')){t=0;return} if((t+=dt)<2.2)return; fresh();save(); U.ask('New in El Capitan','A lot happened while you were away. Where do you want to go first?',[{t:'Skateboard',s:'From Skye',fn:go('skye','Skye')},{t:'Kart Cup',s:'With Zoe, 11',fn:go('zoe','Zoe')},{t:'Monster truck',s:'Crush cars!',fn:go('bertha','Big Bertha')},{t:'Ice cream truck',s:'At the beach',fn:go('gino','Gino Gelato')},{t:'Build my own stunt spot',s:'Builder app',fn:()=>U.say('Open your phone, second page, and tap Builder.')},{t:'I will look around'}]) });
