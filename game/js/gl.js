@@ -81,9 +81,9 @@ function mk(b){ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bi
 const T=new Map(); let busy=0; const wait=[];
 export function tex(name){ let t=T.get(name); if(!t&&name.startsWith('me.'))return null; if(!t){ t={n:name,t:null,last:frame,sz:0}; T.set(name,t); wait.push(t); pump() } t.last=frame; return t.t?t:null }
 // a picture made in the browser, such as a footprint or the player's own clothes
-export function addTex(name,src){ const old=T.get(name); if(old?.t)gl.deleteTexture(old.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); const t0=mk(src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); const t={n:name,t:t0,last:1e12,sz:0,w:src.width,h:src.height}; T.set(name,t); return t }
+export function addTex(name,src){ const old=T.get(name); if(old?.t)gl.deleteTexture(old.t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); const t0=mk(src); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); const t={n:name,t:t0,last:1e12,sz:0,gen:1,w:src.width,h:src.height}; T.set(name,t); return t }
 async function pump(){ while(busy<6&&wait.length){ const t=wait.pop(); if(frame-t.last>240){T.delete(t.n);continue} busy++; img('a/'+t.n+'.webp',!/\.(s|m)$/.test(t.n)).then(b=>{t.t=mk(b);t.w=b.width;t.h=b.height;t.sz=b.width*b.height*5.4;bytes+=t.sz;b.close();t.at=performance.now()}).catch(()=>{}).finally(()=>{busy--;pump()}) } }
-function evict(){ if(bytes<(opt.mem||360)*1e6) return; const L=[...T.values()].filter(t=>t.t&&frame-t.last>90).sort((a,b)=>a.last-b.last); for(const t of L){ if(bytes<(opt.mem||360)*8e5) break; gl.deleteTexture(t.t);bytes-=t.sz;T.delete(t.n) } }
+function evict(){ if(bytes<(opt.mem||360)*1e6) return; const L=[...T.values()].filter(t=>t.t&&!t.gen&&frame-t.last>90).sort((a,b)=>a.last-b.last); for(const t of L){ if(bytes<(opt.mem||360)*8e5) break; gl.deleteTexture(t.t);bytes-=t.sz;T.delete(t.n) } }
 export const stats=()=>({bytes,tex:T.size,calls,n:drawn});
 // ---- target pictures
 function fbo(w,h,f,ms){ const o={w,h,f:gl.createFramebuffer(),t:gl.createTexture()}; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,o.t); gl.texStorage2D(gl.TEXTURE_2D,1,f,w,h); for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v); gl.bindFramebuffer(gl.FRAMEBUFFER,o.f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0); if(ms){o.mf=gl.createFramebuffer();o.rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,o.rb);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,Math.min(ms,gl.getParameter(gl.MAX_SAMPLES)),f,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,o.mf);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,o.rb)} return o }
@@ -119,7 +119,7 @@ export function sprite(lay,id,x,y,r=0,o={}){ const a=art[id]; if(!a) return; con
   bat(layers[lay],t.n+(m?'*':''),t.t,m?.t).add(cx,cy,w,h,r,al,o.sway||0,shr,u0,0,u1,1,k[0],k[1],k[2],m?2:1); }
 const mixTint=(a,k)=>a.m?[.35+k[0]*.75,.35+k[1]*.75,.35+k[2]*.75]:W1;
 // raw picture (character parts and the like)
-export function part(lay,t,x,y,w,h,r,o={}){ const k=o.tint||W1; bat(layers[lay],t.n+(o.m?'*':'')+(o.k||''),t.t,o.m).add(x,y,w,h,r,o.a??1,o.sway||0,o.sh??.42,o.u0||0,0,o.u1??1,1,k[0],k[1],k[2],o.m?2:1) }
+export function part(lay,t,x,y,w,h,r,o={}){ if(!t)return; const k=o.tint||W1; bat(layers[lay],t.n+(o.m?'*':'')+(o.k||''),t.t,o.m).add(x,y,w,h,r,o.a??1,o.sway||0,o.sh??.42,o.u0||0,0,o.u1??1,1,k[0],k[1],k[2],o.m?2:1) }
 let sunI=0; export const setSun=v=>sunI=v; // 0..8, counterclockwise from the upper left in steps of 45 degrees
 export function shadow(id,x,y,r=0,o={}){ const a=art[id]; if(!a) return; const tall=(a.ht||0)>2.6&&!o.low?1:0,s=o.s||1; const al=o.a??1; const T0=a.sw?tex(id+'.s'):null;
   if(T0){ let v=((sunI+r*4/Math.PI)%8+8)%8; const i=Math.floor(v),f=v-i; for(const [c,k] of [[i%8,Math.min(1,2-2*f)],[(i+1)%8,Math.min(1,2*f)]]){ if(k<.05) continue; const u=(c%4)/4,w=(c>>2)/2,e=.002; bat(shad[1],T0.n,T0.t).add(x,y,a.sw*s,a.sw*s,r,al*k,o.sway||0,tall,u+e,w+e,u+.25-e,w+.5-e,1,1,1,1) } return }
