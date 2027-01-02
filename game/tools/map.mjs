@@ -103,7 +103,7 @@ const biz=(k,s,t,side,yard,n,o={})=>front(k,s,t,side,yard,{n,...o});
   b=biz('c07','g2-g3',.32,1,8,'El Capitan Bank',{use:'in',biz:'bank'}); biz('c21','g2-g3',.72,1,5,'Capitan Coffee',{use:'in',biz:'cafe'}); 
   b=biz('c04','g3-g4',.5,1,14,'El Capitan Hospital',{use:'in',biz:'hospital'}); lot(b,-2,19,b._b[3]+1.5,b._b[3]+12.6,{fill:.6}); put('v57',b,-9,b._b[3]+7,90,{park:1});
   b=biz('c06','g4-g5',.42,1,12,'Fire station',{use:'npc'}); area('t07',rect(b,-10,b._b[3],10,b._b[3]+15),1); put('v59',b,-3,b._b[3]+6,180,{park:1});
-  b=biz('c02','w3-d1',.5,1,26,'ValueMart',{use:'in',biz:'mart'}); lot(b,-30,30,b._b[3]+2.5,b._b[3]+23,{rows:2,fill:.55,drive:20}); put('p106',b,-14,b._b[3]+11); put('p106',b,10,b._b[3]+11); for(let i=0;i<5;i++) put('p33',b,-6+i*.4,b._b[3]+1.2,90);
+  b=biz('c02','w3-d1',.5,1,26,'Super Marketplace',{use:'in',biz:'mart'}); lot(b,-30,30,b._b[3]+2.5,b._b[3]+23,{rows:2,fill:.55,drive:20}); put('p106',b,-14,b._b[3]+11); put('p106',b,10,b._b[3]+11); for(let i=0;i<5;i++) put('p33',b,-6+i*.4,b._b[3]+1.2,90);
   biz('c14','d1-d2',.27,1,6,'Orion Tower',{use:'npc'}); biz('c14','d1-d2',.73,1,6,'Capitan Tower',{use:'npc'}); biz('c14','d2-d3',.27,1,6,'Bayview Tower',{use:'npc'});
   biz('c09','d2-d3',.72,1,9,"Tony's Pizza",{use:'in',biz:'pizza'}); b=biz('c08','h2-h3',.72,-1,14,'Starlight Diner',{use:'in',biz:'diner'}); lot(b,-10,10,b._b[3]+2,b._b[3]+13,{set:'old',fill:.6});
   b=biz('c11','d3-d4',.5,1,19,'Furnitri',{use:'in',biz:'furn'}); lot(b,-18,18,b._b[3]+2,b._b[3]+17,{fill:.4});

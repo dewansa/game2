@@ -54,6 +54,10 @@ Recordings by Freesound users, taken from the FSD50K collection (Fonseca et al.,
 | step.sand | [Footsteps_In_Sand 01.wav](https://freesound.org/s/321841/) | n_audioman | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
 | tires.skid | [Derrape de Automóvil (car skid)](https://freesound.org/s/369783/) | AQUAFOX_0101 | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
 | engine smooth | [2012 Camry 2200rpm.wav](https://freesound.org/s/370320/) | DomainHunter | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
+| engine smooth, engine car4 | [2012 Camry Engine Revving 2.wav](https://freesound.org/s/370319/) | DomainHunter | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
+| engine car4_80s | [CAR-IGNITION, Volkswagen Golf GLE 1.8 1992 Automatic](https://freesound.org/s/236905/) | JoniHeinonen | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
+| engine gt, launch.super | [F1.BR.08.Porsche.2.044.wav](https://freesound.org/s/62932/) | rfhache | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
+| launch.diesel | [Renault Master F3500 dCi135 Exterior Sudden Stop And Acceleration](https://freesound.org/s/425849/) | Soundholder | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
 | engine car4 | [2010 Corolla 2000rpm.wav](https://freesound.org/s/381776/) | DomainHunter | [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/) |
 
 ## Sounds in the public domain (CC0 1.0)
@@ -188,6 +192,9 @@ No credit is required. Listed with thanks. Same collection and same kinds of cha
 | car.start.old | [Truck starting.wav](https://freesound.org/s/328224/) | danshousestudio | CC0 1.0 |
 | horn.car | [car horn.aif](https://freesound.org/s/329612/) | LOVEBURD | CC0 1.0 |
 | typing | [Mechanical Keyboard Typing.mp3](https://freesound.org/s/330900/) | ChickenMan669 | CC0 1.0 |
+| engine car4_80s | [02_Renault_duster_Exaust_engine_rising.wav](https://freesound.org/s/380717/) | semenov_nick | CC0 1.0 |
+| launch.super | [Car About to Pass by Aggressive](https://freesound.org/s/339700/) | FFKoenigsegg20012017 | CC0 1.0 |
+| launch.muscle | [mustang 7.wav](https://freesound.org/s/205510/) | music.boy | CC0 1.0 |
 | engine car4_old | [idle_mitsubishi_lancer_exhaust_rear_side.wav](https://freesound.org/s/332387/) | gladkiy | CC0 1.0 |
 | rain.roof | [January rain on a roof.aif](https://freesound.org/s/333509/) | mmorgaine | CC0 1.0 |
 | eat | [Eating, crunching](https://freesound.org/s/337731/) | mrmunk | CC0 1.0 |

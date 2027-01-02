@@ -4,6 +4,7 @@ export let art={}, map; export const objs=[], homes=[], shops=[], signs=[]; expo
 const CS=32, cells=new Map(); const ck=(x,y)=>(x/CS|0)*4096+(y/CS|0);
 export const loc=(o,x,y)=>{const c=o.c,s=o.sn;return [o.x+x*c-y*s,o.y+x*s+y*c]}; export const unloc=(o,x,y)=>{const dx=x-o.x,dy=y-o.y;return [dx*o.c+dy*o.sn,-dx*o.sn+dy*o.c]};
 export function near(x0,y0,x1,y1,f){ for(let a=Math.max(0,x0/CS|0);a<=(x1/CS|0);a++)for(let b=Math.max(0,y0/CS|0);b<=(y1/CS|0);b++){const L=cells.get(a*4096+b);if(L)for(const o of L)f(o)} }
+export function dropObj(o){ const L=cells.get(o.ck),a=L?L.indexOf(o):-1,b=objs.indexOf(o); if(a>=0)L.splice(a,1); if(b>=0)objs.splice(b,1) }
 export function addObj(o){ const a=art[o.k]; if(!a) return null; o.a=a; o.ra=(o.r||0)*rad; o.c=Math.cos(o.ra);o.sn=Math.sin(o.ra); o.s=o.s||1; o.R=Math.hypot(a.w+Math.abs(a.cx||0)*2,a.h+Math.abs(a.cy||0)*2)/2*o.s; const k=ck(o.x,o.y); o.ck=k; let L=cells.get(k); if(!L)cells.set(k,L=[]); L.push(o); objs.push(o); solid(o); return o }
 export function delObj(o){ const L=cells.get(o.ck); if(L){const i=L.indexOf(o); if(i>=0)L.splice(i,1)} const j=objs.indexOf(o); if(j>=0)objs.splice(j,1); o.gone=1 }
 export function moveObj(o,x,y,r){ const L=cells.get(o.ck),i=L?L.indexOf(o):-1; if(i>=0)L.splice(i,1); o.x=x;o.y=y; if(r!==undefined){o.r=r;o.ra=r*rad;o.c=Math.cos(o.ra);o.sn=Math.sin(o.ra)} o.ck=ck(x,y); let M=cells.get(o.ck); if(!M)cells.set(o.ck,M=[]); M.push(o) }
