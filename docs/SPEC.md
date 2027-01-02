@@ -27,6 +27,10 @@ A realistic, top-down life simulator set in El Capitan, a city by the coast. You
 14. [Homes, jobs and ownership](#14-homes-jobs-and-ownership)
 15. [Map creator](#15-map-creator)
 16. [Settings](#16-settings)
+17. [Road rules and police](#17-road-rules-and-police)
+18. [Safe places and saves](#18-safe-places-and-saves)
+19. [Changes after playing](#19-changes-after-playing)
+20. [Playtest list](#20-playtest-list)
 
 ---
 
@@ -63,7 +67,7 @@ You only need to answer the ones you disagree with, by letter and number, for ex
 | B8 | What does a loan cost? | You repay the amount plus 10%, taken in parts from your job pay. |
 | B9 | What does a fake 911 call cost? | $250. |
 | B10 | What do you get 10% cashback on? | Everything you buy in shops and on the phone, but not homes or vehicles. |
-| B11 | What counts as illegal, and what do police do? | Speeding, running red lights, hitting people or cars. Police pull you over and fine you. There are no weapons. |
+| B11 | What counts as illegal, and what do police do? | See [Road rules and police](#17-road-rules-and-police). An officer must see it. There are no weapons. |
 | B12 | How does owning a business work? | You buy the building, assign $ vehicles as its fleet, and earn money each game day. |
 | B13 | Is it multiplayer? | No, one player. |
 | B14 | How is progress saved? | Automatically, in the browser on that device. It does not move between devices in the first version. |
@@ -302,7 +306,7 @@ All keys can be changed in Settings.
 - Realistic, but possibly loosened a bit. **No arcade car physics.**
 - The main focus is on cars, both yours and those of NPCs (the computer-controlled people).
 - NPC drivers don't all go at the same speed. They brake for you and avoid you.
-- NPC drivers follow traffic laws.
+- NPC drivers follow traffic laws. The full list is in [Road rules and police](#17-road-rules-and-police).
 
 💡 Each vehicle has its own weight, power, grip and braking. Wet roads and dirt have less grip.
 
@@ -575,3 +579,84 @@ The alternative is an AI inside the map creator that builds the job the moment y
 | Med | Medium | Yes |
 | High | High | 💡 Yes |
 | Ultra | Maximum | Maximum |
+
+---
+
+## 17. Road rules and police
+
+*(Feedback of January 1, 2027: "Make NPC driving realistic, and make road rules obey real life road rules. Police should pull over when there's actually a policeman that witnessed the situation.")*
+
+The rules follow California traffic law, simplified. They are the same for the player and for NPC drivers.
+
+### Signals
+
+| Situation | Rule |
+|---|---|
+| Entering on green | Legal. You may finish crossing after the light changes. |
+| Entering on yellow | Legal. Yellow lasts 3.5 seconds. |
+| Entering on red | Not legal. What counts is the color at the moment the **front of the car** crosses the stop line, for the lane and direction you take. |
+| Right turn on red | Legal after a full stop, when the way is clear. |
+| Left on a round green light | Legal. You must let oncoming cars pass first. |
+| Left from a turn-only lane | The arrow decides. |
+| Between two greens | All sides are red for about a second, so that the crossing can empty. |
+
+### Other rules
+
+1. **Stop sign:** stop before the line, then go in the order of arrival. Cars on a street without a stop sign go first.
+2. **Speed:** the posted limit. Police react from 15 mph over, held for more than 2 seconds.
+3. **Side of the road:** keep right. Passing something that blocks the lane is fine.
+4. **People on foot** always go first.
+5. **Crash:** the driver who broke a rule, hit somebody from behind, or moved into somebody is at fault.
+
+### NPC drivers
+
+1. They see the player as a car like any other: in their lane, in the next lane, in a crossing, and on the way to a crossing.
+2. They look along the line they will really drive, also in curves and turns, and they judge where the player will be in the next 2 seconds.
+3. They keep a distance that lets them stop, and they check the next lane before they change lanes.
+4. They don't pull out in front of the player, and they don't turn left across the player's way.
+5. They don't enter a crossing that they can't leave.
+6. They let police, ambulances and fire trucks with a siren pass.
+7. **Target:** a player who drives by the rules is never hit by an NPC.
+
+### Police
+
+1. A stop needs a **witness**: a police car near enough (70 meters), looking that way, with no building in between. No witness, no stop.
+2. The officer who saw it turns on the lights and **drives to the player**. There are no stops out of nowhere.
+3. The player pulls over. The officer parks behind, then says what they saw and where.
+4. The first two times are warnings. After that there is a fine.
+5. Driving away costs more. If the officer loses sight of the player for long enough, it is over.
+6. Nobody is stopped for a crash that somebody else caused.
+
+### Clean driving record
+
+The limo job needs 3 miles without a crash. Only crashes that are the player's fault count. Small touches below 9 mph don't count. A ticket sets the record back, a warning does not.
+
+## 18. Safe places and saves
+
+1. The game never puts the player somewhere they can't leave. Every jump (rides, UFO, races, the end of a job) lands on dry ground that is connected to the city.
+2. Getting out of a boat only works next to a dock, a pier or a shore.
+3. If the player is in deep water or on an island without a boat, a free **rescue boat** brings them back.
+4. When a save is loaded, its position is checked. If it is open water, an island without a boat, outside the map or damaged, the player starts at home. Money, things, cars and progress stay.
+5. Cars and boats in impossible places are brought to the nearest street or dock in the same way.
+
+## 19. Changes after playing
+
+Three pages and messages came after the game was first published. They win over the older text above.
+
+| Date | What changed |
+|---|---|
+| December 30 | NPC cars mostly go straight. Traffic belongs on the big roads, and small streets stay clear. At a red light the player ends up in the middle of the line. Days are longer. The camera shows the next crossing. The normal zoom stays. |
+| January 1 | Jobs pay more, and better jobs unlock. NPC cars fit the area. Only close cars are heard. Elite Autos sells supercars and no stripes. The phone has news and a live map that don't pause the game. The Super Marketplace replaces the old store app. Each lane has its own light. The GPS looks at traffic and shows the arrival time. |
+| January 1, later | Sections 17, 18 and 20. |
+
+## 20. Playtest list
+
+Run before each new version. Automatic players do this many times with different random numbers.
+
+- [ ] Press the action key at every kind of place, with every answer: no jump into water, off the map or into a wall.
+- [ ] Get in and out of every vehicle, on land and at the dock.
+- [ ] Start and stop every job at every step.
+- [ ] Drive by the rules for 20 miles: no crash caused by an NPC, no police stop.
+- [ ] Break each rule with and without a police car in sight.
+- [ ] Load old saves, damaged saves, and saves in the sea.
+- [ ] Computer and phone size.

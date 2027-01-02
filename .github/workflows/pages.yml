@@ -1,0 +1,33 @@
+name: Publish the game
+# Publishes only the built game (the game/ folder without its tools). The spec, photos and notes never leave the repository.
+on:
+  push:
+    branches: [main]
+    paths: ['game/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp -r game site
+          rm -rf site/tools
+          touch site/.nojekyll
+          test -f site/index.html && test -f site/map.json && test -f site/art.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: go
+        uses: actions/deploy-pages@v4
