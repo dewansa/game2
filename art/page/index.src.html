@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HLS PRO art check</title>
+<meta name="claude:search" content="A photo-like art gallery for a top-down life simulator game. It shows every object seen from straight above, sorted into slides such as cars, homes, street, furniture, people, plants, water, textures, weather and the in-game phone. Tap a picture to enlarge it, mark it good or write a change, then copy the feedback list. Deep teal page with large pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#0a353f;--deep:#062730;--ink:#f3f7f6;--soft:#b5d0d2;--hot:#ff6b4a;--ok:#7fe0a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hero{display:block;width:100%;padding:0;background:none}.hero img{display:block;width:100%;height:auto;aspect-ratio:1600/998}
+.in{max-width:1240px;margin:auto;padding:0 16px}
+header div.in{padding-block:22px 20px;display:grid;gap:10px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+header p{max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav div{display:flex;overflow-x:auto;gap:4px;padding:6px 12px;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;padding:10px 13px;border-radius:9px;white-space:nowrap}
+nav a[aria-current]{background:var(--ink);color:var(--deep)}
+main.in{padding-block:22px 120px;min-height:80vh}
+.top{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}h2{font-size:32px;line-height:1.05;font-weight:900}.top span{color:var(--soft)}
+#grid{display:flex;flex-wrap:wrap;gap:16px 8px}
+.card{background:none;padding:0;text-align:left;display:block;flex:var(--r) 1 calc(var(--r)*var(--h))}#grid{--h:190px}@media(min-width:700px){#grid{--h:250px}}
+.card i{display:block;border-radius:8px;background-color:var(--deep);background-repeat:no-repeat;position:relative}
+.card b{display:block;margin-top:7px;line-height:1.25;font-weight:700}.card small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
+.card.g i{box-shadow:0 0 0 4px var(--ok)}.card.c i{box-shadow:0 0 0 4px var(--hot)}
+.end{flex:999 1 0;height:0}
+.pg{display:flex;justify-content:space-between;gap:10px;margin-top:34px}.pg button{background:var(--deep);padding:12px 18px;border-radius:10px;font-weight:700}
+#bar{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--deep);z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#bar[hidden]{display:none}#bar button{background:var(--deep);color:#fff;border-radius:9px;padding:8px 18px;font-weight:700}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--deep);color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#pan{overflow:auto;display:flex;overscroll-behavior:contain}#big{margin:auto;display:block;max-width:100%;max-height:100%;cursor:zoom-in}
+#pan.z #big{max-width:none;max-height:none;cursor:zoom-out}
+#inf{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);display:grid;gap:10px}#inf>*{width:100%;max-width:760px;margin-inline:auto}
+.ti{display:flex;gap:10px;align-items:baseline}.ti b{font-size:20px;line-height:1.2;font-weight:900}.ti small{color:var(--soft);font-size:14px;margin-left:auto;white-space:nowrap}#sub{color:var(--soft);font-size:15px}#sub:empty{display:none}
+.act{display:grid;grid-template-columns:52px 1fr 1fr 52px;gap:8px}.act button{background:var(--deep);border-radius:10px;font-weight:700;padding:8px}.act button svg{display:block;margin:auto}
+#good[aria-pressed=true]{background:var(--ok);color:#06301a}#chg[aria-pressed=true]{background:var(--hot);color:#2b0800}
+textarea{background:#fff;color:#0c2025;border:0;border-radius:10px;padding:11px 13px;font-size:16px;height:74px;resize:none}textarea[hidden]{display:none}
+#x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--deep);display:grid;place-items:center;max-width:none}
+#txt{height:200px;width:min(700px,100%)}
+</style></head><body>
+<header><button class="hero" id="hero" aria-label="Enlarge the page 1 scene"><img src="img/s01.webp" alt="Your page 1 scene seen from above: trailer, fence, crate, player and old pickup, with the on-screen display" width="1600" height="998"></button>
+<div class="in"><h1>HLS PRO art check</h1><p><span id="n"></span> pieces of art, on one slide per category. Tap a picture to enlarge it, then mark it Good or write what to change. When you are done, copy your feedback and paste it into the project.</p></div></header>
+<nav aria-label="Categories"><div id="nav"></div></nav>
+<main class="in"><div class="top"><h2 id="h"></h2><span id="cnt"></span></div><div id="grid"></div><div class="pg"><button id="pv"></button><button id="nx"></button></div></main>
+<div id="bar" hidden><span id="sum"></span><button id="copy">Copy my feedback</button><textarea id="txt" hidden readonly aria-label="Your feedback"></textarea></div>
+<dialog id="dlg" aria-label="Picture"><div id="pan"><canvas id="big" role="img"></canvas></div><div id="inf"><div class="ti"><b id="t"></b><small id="id"></small></div><div id="sub"></div>
+<div class="act"><button id="bk" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><button id="good" aria-pressed="false">Good</button><button id="chg" aria-pressed="false">Change it</button><button id="fw" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<textarea id="note" hidden placeholder="What should change?" aria-label="What should change"></textarea></div><button id="x" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<script src="data.js"></script>
+<script>{
+// DATA: [{k,name,W,H,items:[[id,title,subtitle, file,top,w,h, x,y,sw,sh]]}]; thumbnails come from one sheet per category, full pictures are stacked four to a file
+const $=i=>document.getElementById(i),KEY='hls-art-1';let fb={};try{fb=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const h=window.claude?.hot;h?.snapshot?.(()=>fb);if(h?.data)fb={...fb,...h.data};
+const all=DATA.flatMap(c=>c.items),by=Object.fromEntries(all.map(i=>[i[0],i]));let cat=0,cur=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(fb))}catch{}marks()};
+const card=(i,c)=>{const[id,t,s,,,w,h,x,y,a,b]=i,r=w/h;return `<button class="card" data-id="${id}" style="--r:${Math.min(r,2.4).toFixed(3)}"><i style="aspect-ratio:${a}/${b};background-image:url(img/sheet-${c.k}.webp);background-size:${c.W/a*100}% ${c.H/b*100}%;background-position:${c.W>a?x/(c.W-a)*100:0}% ${c.H>b?y/(c.H-b)*100:0}%"></i><b>${t}</b><small>${s?s+' · ':''}${id}</small></button>`};
+function marks(){document.querySelectorAll('.card').forEach(e=>{const f=fb[e.dataset.id];e.className='card '+(f?f.v:'')});const v=Object.values(fb),g=v.filter(f=>f.v=='g').length,c=v.filter(f=>f.v=='c').length;$('bar').hidden=!v.length;$('sum').textContent=`${g} good, ${c} to change`}
+function show(){const k=location.hash.slice(1);cat=Math.max(0,DATA.findIndex(c=>c.k==(k||"cars")));const c=DATA[cat];$('h').textContent=c.name;$('cnt').textContent=c.items.length;$('grid').innerHTML=c.items.map(i=>card(i,c)).join('')+'<span class="end"></span>';
+[...$('nav').children].forEach((a,i)=>{i==cat?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(i==cat)$('nav').scrollLeft=a.offsetLeft-60});
+$('pv').textContent=cat?DATA[cat-1].name:'';$('pv').style.visibility=cat?'':'hidden';const n=DATA[cat+1];$('nx').textContent=n?n.name:'';$('nx').style.visibility=n?'':'hidden';marks()}
+const go=i=>{location.hash=DATA[i].k;document.querySelector('nav').scrollIntoView()};
+const pics={};
+function draw(i){const[,,,f,top,w,h]=i,c=$('big'),g=c.getContext('2d');c.width=w;c.height=h;const im=pics[f]||=Object.assign(new Image(),{src:'img/'+f+'.webp'}),put=()=>{if(cur==i[0])g.drawImage(im,0,top,w,h,0,0,w,h)};
+const cat=DATA.find(c=>c.items.includes(i)),t=new Image();t.onload=()=>{if(cur==i[0]&&!im.complete)g.drawImage(t,i[7],i[8],i[9],i[10],0,0,w,h)};t.src='img/sheet-'+cat.k+'.webp';if(im.complete&&im.naturalWidth)put();else im.addEventListener('load',put,{once:true})}
+function open(id){cur=id;const i=by[id],f=fb[id];$('pan').className='';draw(i);$('big').setAttribute('aria-label',i[1]);$('big').style.width='';$('t').textContent=i[1];$('id').textContent=id;$('sub').textContent=i[2];$('good').setAttribute('aria-pressed',f?.v=='g');$('chg').setAttribute('aria-pressed',f?.v=='c');$('note').hidden=f?.v!='c';$('note').value=f?.n||'';if(!$('dlg').open)$('dlg').showModal()}
+const step=d=>{const k=all.findIndex(i=>i[0]==cur);open(all[(k+d+all.length)%all.length][0])};
+$('n').textContent=all.length;$('nav').innerHTML=DATA.map(c=>`<a href="#${c.k}">${c.name}</a>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)};$('hero').onclick=()=>open('s01');$('pv').onclick=()=>go(cat-1);$('nx').onclick=()=>go(cat+1);
+$('bk').onclick=()=>step(-1);$('fw').onclick=()=>step(1);$('x').onclick=()=>$('dlg').close();
+$('good').onclick=()=>{if(fb[cur]?.v=='g')delete fb[cur];else fb[cur]={v:'g'};save();open(cur)};$('chg').onclick=()=>{if(fb[cur]?.v=='c')delete fb[cur];else fb[cur]={v:'c',n:''};save();open(cur);if(fb[cur])$('note').focus()};
+$('note').oninput=()=>{fb[cur]={v:'c',n:$('note').value};save()};
+$('big').onclick=e=>{const p=$('pan'),r=$('big').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,z=p.classList.toggle('z');$('big').style.width=z?Math.max(r.width*2.6,p.clientWidth*1.6)+'px':'';if(z){p.scrollLeft=$('big').offsetWidth*fx-p.clientWidth/2;p.scrollTop=$('big').offsetHeight*fy-p.clientHeight/2}};
+document.addEventListener('keydown',e=>{if(!$('dlg').open||e.target==$('note'))return;if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+$('copy').onclick=async()=>{const L=Object.entries(fb),t='HLS PRO art feedback\n'+L.filter(([,f])=>f.v=='c').map(([i,f])=>`${i} ${by[i]?.[1]||''}: ${f.n||'change it'}`).join('\n')+'\nGood: '+(L.filter(([,f])=>f.v=='g').map(([i])=>i).join(', ')||'none marked');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('txt').hidden=false;$('txt').value=t;$('txt').select()}setTimeout(()=>$('copy').textContent='Copy my feedback',2500)};
+addEventListener('hashchange',show);show();
+}</script></body></html>

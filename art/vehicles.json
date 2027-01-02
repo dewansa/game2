@@ -1,0 +1,514 @@
+{
+ "v01": {
+  "name": "Relco R-150",
+  "brand": "Relco",
+  "model": "R-150",
+  "year": 1984,
+  "base": "Ford F-150 (written \"1-150\")",
+  "label": "1984 Relco R-150"
+ },
+ "v02": {
+  "name": "Buffalo Stampede 3500 Diesel",
+  "brand": "Buffalo",
+  "model": "Stampede 3500 Diesel",
+  "year": 2006,
+  "base": "Diesel RAM dually",
+  "label": "2006 Buffalo Stampede 3500 Diesel"
+ },
+ "v03": {
+  "name": "Relco Drifter Talon",
+  "brand": "Relco",
+  "model": "Drifter Talon",
+  "year": 2021,
+  "base": "Ford Ranger Raptor, 2019 shape",
+  "label": "2021 Relco Drifter Talon"
+ },
+ "v04": {
+  "name": "Solstice Ridgeback",
+  "brand": "Solstice",
+  "model": "Ridgeback",
+  "year": 2015,
+  "base": "Chevy Silverado",
+  "label": "2015 Solstice Ridgeback"
+ },
+ "v05": {
+  "name": "Exotica Zephyrine",
+  "brand": "Exotica",
+  "model": "Zephyrine",
+  "year": 2022,
+  "base": "Bugatti Chiron, base version",
+  "label": "2022 Exotica Zephyrine"
+ },
+ "v06": {
+  "name": "Fuloni 480 GT",
+  "brand": "Fuloni",
+  "model": "480 GT",
+  "year": 2017,
+  "base": "Ferrari 488 GTB",
+  "label": "2017 Fuloni 480 GT"
+ },
+ "v07": {
+  "name": "Astrom V7 Tourer",
+  "brand": "Astrom",
+  "model": "V7 Tourer",
+  "year": 1996,
+  "base": "Aston Martin GT car",
+  "label": "1996 Astrom V7 Tourer"
+ },
+ "v08": {
+  "name": "Exotica EX110",
+  "brand": "Exotica",
+  "model": "EX110",
+  "year": 1993,
+  "base": "Bugatti EB110",
+  "label": "1993 Exotica EX110"
+ },
+ "v09": {
+  "name": "Fuloni T40",
+  "brand": "Fuloni",
+  "model": "T40",
+  "year": 1988,
+  "base": "Ferrari F40",
+  "label": "1988 Fuloni T40"
+ },
+ "v10": {
+  "name": "Bulloni Cortante",
+  "brand": "Bulloni",
+  "model": "Cortante",
+  "year": 1978,
+  "base": "Lamborghini Countach",
+  "label": "1978 Bulloni Cortante"
+ },
+ "v11": {
+  "name": "Relco Palomino Sonic 1",
+  "brand": "Relco",
+  "model": "Palomino Sonic 1",
+  "year": 1995,
+  "base": "Ford Mustang Mach 1",
+  "label": "1995 Relco Palomino Sonic 1"
+ },
+ "v12": {
+  "name": "Solstice Cabrera",
+  "brand": "Solstice",
+  "model": "Cabrera",
+  "year": 1971,
+  "base": "Chevy Camaro",
+  "label": "1971 Solstice Cabrera"
+ },
+ "v13": {
+  "name": "Buffalo Contender",
+  "brand": "Buffalo",
+  "model": "Contender",
+  "year": 2015,
+  "base": "Dodge Challenger R/T",
+  "label": "2015 Buffalo Contender"
+ },
+ "v14": {
+  "name": "Relco Palomino Fastback",
+  "brand": "Relco",
+  "model": "Palomino Fastback",
+  "year": 1967,
+  "base": "Ford Mustang Fastback",
+  "label": "1967 Relco Palomino Fastback"
+ },
+ "v15": {
+  "name": "Relco Regent",
+  "brand": "Relco",
+  "model": "Regent",
+  "year": 1996,
+  "base": "Ford Crown Victoria",
+  "label": "1996 Relco Regent"
+ },
+ "v16": {
+  "name": "Crowna Cambria",
+  "brand": "Crowna",
+  "model": "Cambria",
+  "year": 2004,
+  "base": "Toyota Camry",
+  "label": "2004 Crowna Cambria"
+ },
+ "v17": {
+  "name": "Solstice Zuma",
+  "brand": "Solstice",
+  "model": "Zuma",
+  "year": 2014,
+  "base": "Chevy Malibu",
+  "label": "2014 Solstice Zuma"
+ },
+ "v18": {
+  "name": "Solstice Bel Mar",
+  "brand": "Solstice",
+  "model": "Bel Mar",
+  "year": 1956,
+  "base": "Chevy Bel Air",
+  "label": "1956 Solstice Bel Mar"
+ },
+ "v19": {
+  "name": "Dominator El Rey",
+  "brand": "Dominator",
+  "model": "El Rey",
+  "year": 1975,
+  "base": "Cadillac Eldorado",
+  "label": "1975 Dominator El Rey"
+ },
+ "v20": {
+  "name": "Buffalo Libra",
+  "brand": "Buffalo",
+  "model": "Libra",
+  "year": 1985,
+  "base": "Dodge Aries",
+  "label": "1985 Buffalo Libra"
+ },
+ "v21": {
+  "name": "Elsor Apparition",
+  "brand": "Elsor",
+  "model": "Apparition",
+  "year": 2021,
+  "base": "Rolls-Royce Ghost",
+  "label": "2021 Elsor Apparition"
+ },
+ "v22": {
+  "name": "Buffalo Hellhorn",
+  "brand": "Buffalo",
+  "model": "Hellhorn",
+  "year": 2021,
+  "base": "Dodge Hellcat sedan",
+  "label": "2021 Buffalo Hellhorn"
+ },
+ "v23": {
+  "name": "Crowna Cambria Coupe",
+  "brand": "Crowna",
+  "model": "Cambria Coupe",
+  "year": 2004,
+  "base": "as the sedan",
+  "label": "2004 Crowna Cambria Coupe"
+ },
+ "v24": {
+  "name": "Solstice Zuma Coupe",
+  "brand": "Solstice",
+  "model": "Zuma Coupe",
+  "year": 2014,
+  "base": "as the sedan",
+  "label": "2014 Solstice Zuma Coupe"
+ },
+ "v25": {
+  "name": "Buffalo Libra Coupe",
+  "brand": "Buffalo",
+  "model": "Libra Coupe",
+  "year": 1985,
+  "base": "as the sedan",
+  "label": "1985 Buffalo Libra Coupe"
+ },
+ "v26": {
+  "name": "Elsor Apparition Coupe",
+  "brand": "Elsor",
+  "model": "Apparition Coupe",
+  "year": 2021,
+  "base": "as the sedan",
+  "label": "2021 Elsor Apparition Coupe"
+ },
+ "v27": {
+  "retired": true,
+  "why": "the page crosses out the sporty coupe"
+ },
+ "v28": {
+  "name": "Sultan Admiral",
+  "brand": "Sultan",
+  "model": "Admiral",
+  "year": 2003,
+  "base": "Lincoln Navigator",
+  "label": "2003 Sultan Admiral"
+ },
+ "v29": {
+  "name": "Shinta Jinx",
+  "brand": "Shinta",
+  "model": "Jinx",
+  "year": 2013,
+  "base": "Nissan Juke",
+  "label": "2013 Shinta Jinx"
+ },
+ "v30": {
+  "name": "Luxor Karnak",
+  "brand": "Luxor",
+  "model": "Karnak",
+  "year": 2022,
+  "base": "Lexus mid-size SUV",
+  "label": "2022 Luxor Karnak"
+ },
+ "v31": {
+  "name": "Bombler Klondike",
+  "brand": "Bombler",
+  "model": "Klondike",
+  "year": 1997,
+  "base": "GMC Yukon",
+  "label": "1997 Bombler Klondike"
+ },
+ "v32": {
+  "name": "Rover Highland",
+  "brand": "Rover",
+  "model": "Highland",
+  "year": 1976,
+  "base": "Range Rover",
+  "label": "1976 Rover Highland"
+ },
+ "v33": {
+  "name": "Bombler Prairie 2500",
+  "brand": "Bombler",
+  "model": "Prairie 2500",
+  "year": 1998,
+  "base": "GMC Savana 2500 (written \"Savannah\")",
+  "label": "1998 Bombler Prairie 2500"
+ },
+ "v34": {
+  "name": "Bombler Prairie Passenger",
+  "brand": "Bombler",
+  "model": "Prairie Passenger",
+  "year": 1998,
+  "base": "GMC Savana Passenger",
+  "label": "1998 Bombler Prairie Passenger"
+ },
+ "v35": {
+  "name": "Relco Transfer",
+  "brand": "Relco",
+  "model": "Transfer",
+  "year": 2022,
+  "base": "Ford Transit",
+  "label": "2022 Relco Transfer"
+ },
+ "v36": {
+  "name": "Relco Transfer Passenger",
+  "brand": "Relco",
+  "model": "Transfer Passenger",
+  "year": 2022,
+  "base": "Ford Transit, passenger version",
+  "label": "2022 Relco Transfer Passenger"
+ },
+ "v37": {
+  "name": "Relco Regent Police",
+  "brand": "Relco",
+  "model": "Regent Police",
+  "year": 1996,
+  "base": "Ford Crown Victoria",
+  "label": "1996 Relco Regent Police"
+ },
+ "v38": {
+  "retired": true,
+  "why": "the page crosses out the police Camry"
+ },
+ "v39": {
+  "name": "Solstice Zuma Police",
+  "brand": "Solstice",
+  "model": "Zuma Police",
+  "year": 2014,
+  "base": "Chevy Malibu",
+  "label": "2014 Solstice Zuma Police"
+ },
+ "v40": {
+  "name": "Sultan Admiral Police",
+  "brand": "Sultan",
+  "model": "Admiral Police",
+  "year": 2003,
+  "base": "Lincoln Navigator",
+  "label": "2003 Sultan Admiral Police"
+ },
+ "v41": {
+  "name": "Shinta Jinx Police",
+  "brand": "Shinta",
+  "model": "Jinx Police",
+  "year": 2013,
+  "base": "Nissan Juke",
+  "label": "2013 Shinta Jinx Police"
+ },
+ "v42": {
+  "name": "Uzusi Hauler",
+  "brand": "Uzusi",
+  "model": "Hauler",
+  "year": 1996,
+  "base": "Isuzu cab box truck",
+  "label": "1996 Uzusi Hauler"
+ },
+ "v43": {
+  "name": "Uzusi Hauler II",
+  "brand": "Uzusi",
+  "model": "Hauler II",
+  "year": 2014,
+  "base": "Isuzu box truck, newer front",
+  "label": "2014 Uzusi Hauler II"
+ },
+ "v44": {
+  "name": "Northstar",
+  "brand": null,
+  "model": "Northstar",
+  "year": 2021,
+  "base": "\"Northstar\", no real base given",
+  "label": "2021 Northstar"
+ },
+ "v45": {
+  "name": "Pinnacle",
+  "brand": null,
+  "model": "Pinnacle",
+  "year": 1994,
+  "base": "Built on a Chevy van",
+  "label": "1994 Pinnacle"
+ },
+ "v46": {
+  "name": "Worthen Longhorn",
+  "brand": "Worthen",
+  "model": "Longhorn",
+  "year": 1985,
+  "base": "Kenworth",
+  "label": "1985 Worthen Longhorn"
+ },
+ "v47": {
+  "name": "Builton Dayhauler",
+  "brand": "Builton",
+  "model": "Dayhauler",
+  "year": 2006,
+  "base": "Peterbilt day cab",
+  "label": "2006 Builton Dayhauler"
+ },
+ "v48": {
+  "name": "Weightcarrier Summit",
+  "brand": "Weightcarrier",
+  "model": "Summit",
+  "year": 2022,
+  "base": "Freightliner",
+  "label": "2022 Weightcarrier Summit"
+ },
+ "v54": {
+  "name": "National Scholar",
+  "brand": "National",
+  "model": "Scholar",
+  "year": 1995,
+  "base": "International",
+  "label": "1995 National Scholar"
+ },
+ "v55": {
+  "name": "National Metroline",
+  "brand": "National",
+  "model": "Metroline",
+  "year": 2014,
+  "base": "International (written with question marks)",
+  "label": "2014 National Metroline"
+ },
+ "v56": {
+  "name": "Swebo Nordic",
+  "brand": "Swebo",
+  "model": "Nordic",
+  "year": 2021,
+  "base": "Volvo",
+  "label": "2021 Swebo Nordic"
+ },
+ "v57": {
+  "name": "Bombler Prairie Ambulance",
+  "brand": "Bombler",
+  "model": "Prairie Ambulance",
+  "year": 1997,
+  "base": "* 90s van",
+  "label": "1997 Bombler Prairie Ambulance"
+ },
+ "v58": {
+  "name": "Relco Transfer Ambulance",
+  "brand": "Relco",
+  "model": "Transfer Ambulance",
+  "year": 2022,
+  "base": "* 20s van",
+  "label": "2022 Relco Transfer Ambulance"
+ },
+ "v59": {
+  "name": "National Responder",
+  "brand": "National",
+  "model": "Responder",
+  "year": 1994,
+  "base": "* International",
+  "label": "1994 National Responder"
+ },
+ "b01": {
+  "name": "Shiwazaki Splash",
+  "brand": "Shiwazaki",
+  "model": "Splash",
+  "year": null,
+  "base": "*",
+  "label": "Shiwazaki Splash"
+ },
+ "b02": {
+  "name": "Shiwazaki Razor",
+  "brand": "Shiwazaki",
+  "model": "Razor",
+  "year": null,
+  "base": "*",
+  "label": "Shiwazaki Razor"
+ },
+ "b03": {
+  "name": "Pelican Angler",
+  "brand": "Pelican",
+  "model": "Angler",
+  "year": null,
+  "base": "*",
+  "label": "Pelican Angler"
+ },
+ "b04": {
+  "name": "Pelican Skiff",
+  "brand": "Pelican",
+  "model": "Skiff",
+  "year": null,
+  "base": "*",
+  "label": "Pelican Skiff"
+ },
+ "b05": {
+  "name": "Marlin Dart",
+  "brand": "Marlin",
+  "model": "Dart",
+  "year": null,
+  "base": "*",
+  "label": "Marlin Dart"
+ },
+ "b06": {
+  "name": "Marlin Javelin",
+  "brand": "Marlin",
+  "model": "Javelin",
+  "year": null,
+  "base": "*",
+  "label": "Marlin Javelin"
+ },
+ "b07": {
+  "name": "Capitan Queen",
+  "brand": null,
+  "model": "Capitan Queen",
+  "year": null,
+  "base": "*",
+  "label": "Capitan Queen"
+ },
+ "b08": {
+  "name": "Rescue Launch",
+  "brand": null,
+  "model": "Rescue Launch",
+  "year": null,
+  "base": "*",
+  "label": "Rescue Launch"
+ },
+ "b09": {
+  "name": "Luxury Yacht",
+  "brand": null,
+  "model": "Luxury Yacht",
+  "year": null,
+  "base": "name kept, as the page says",
+  "label": "Luxury Yacht"
+ },
+ "b10": {
+  "name": "Luxury Yacht Classic",
+  "brand": null,
+  "model": "Luxury Yacht Classic",
+  "year": null,
+  "base": "*",
+  "label": "Luxury Yacht Classic"
+ },
+ "v60": {
+  "name": "Pinnacle Grand",
+  "brand": null,
+  "model": "Pinnacle Grand",
+  "year": 2021,
+  "base": "* semi RV trailer, no real base given",
+  "label": "2021 Pinnacle Grand"
+ }
+}
