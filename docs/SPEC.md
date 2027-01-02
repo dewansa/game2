@@ -6,7 +6,7 @@ A realistic, top-down life simulator set in El Capitan, a city by the coast. You
 
 - Plain text is what the nine handwritten pages say, or show in a drawing.
 - 💡 marks a suggestion that is **not** on the pages. Each one is used unless you change it.
-- The original pages are in [`pages/`](https://github.com/dewansa/game2/tree/claude/project-thread-99ey9t/docs/pages). The number at the end of a heading, such as (p4), is the page it came from.
+- The original pages are in [`pages/`](pages/). The number at the end of a heading, such as (p4), is the page it came from.
 - Pages 8 and 9 came later, after the first art round. Where they differ from pages 1 to 7, the newer pages win.
 
 **Contents**
@@ -125,7 +125,7 @@ This is the top demand in the spec: **maximally realistic graphics. It has to lo
 
 ### Page 1: right and wrong
 
-[Page 1](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-1-look.jpg)
+![Page 1](pages/page-1-look.jpg)
 
 These differences are read from the two drawings.
 
@@ -145,7 +145,7 @@ These differences are read from the two drawings.
 
 *(p8)*
 
-[Page 8](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-8-fixes-map-creator-orion.jpg)
+![Page 8](pages/page-8-fixes-map-creator-orion.jpg)
 
 1. **Vehicles.** They need more personality. Older cars should look old, and newer ones shinier and smoother. Headlights and taillights look bad next to everything else and need fixing. Names follow the [vehicle list](#12-vehicles).
 2. **People.** One female haircut seems to give people a triangular forehead. The page has a small sketch of the hair seen from above. The way people hold a phone looks odd.
@@ -200,7 +200,7 @@ Sound is also **fully realistic**. Character dialogue is not needed.
 
 *(p4)*
 
-[Page 4](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-4-screens-controls.jpg)
+![Page 4](pages/page-4-screens-controls.jpg)
 
 ### Loading screen
 
@@ -339,9 +339,9 @@ You wake at a random moment during or after sunrise. For when you can fall aslee
 
 *(p5, p8, p9)*
 
-[Page 5](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-5-time-vehicles-map-creator.jpg)
+![Page 5](pages/page-5-time-vehicles-map-creator.jpg)
 
-[Page 9](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-9-vehicle-bases-names.jpg)
+![Page 9](pages/page-9-vehicle-bases-names.jpg)
 
 **Marks:** 🚨 also a police version. 💵 also usable for businesses, for example as a fleet. 🚪 also a coupe version. A vehicle with both 🚨 and 💵 means you can work as a police officer.
 
@@ -491,7 +491,7 @@ Vehicles can be repainted at a paint shop.
 
 *(p3, p6)*
 
-[Page 3](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-3-settings-weather-phone.jpg)
+![Page 3](pages/page-3-settings-weather-phone.jpg)
 
 The phone opens with C at any time, in cars too. It shows battery, signal and the time, and has a Home button. Raindrops land on it when it rains. Arrows switch between pages of apps.
 
@@ -513,7 +513,7 @@ The phone opens with C at any time, in cars too. It shows battery, signal and th
 
 ### WebSurfer
 
-[Page 6](https://github.com/dewansa/game2/blob/claude/project-thread-99ey9t/docs/pages/page-6-phone-apps-build-steps.jpg)
+![Page 6](pages/page-6-phone-apps-build-steps.jpg)
 
 | Site | What it does |
 |---|---|
