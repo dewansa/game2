@@ -18,4 +18,10 @@ if(!m.segs.some(s=>s.wide)){
   const art=JSON.parse(fs.readFileSync(d+'../art.json')); for(const o of m.objs)if(/^[ch]/.test(o.k)&&art[o.k]?.pl)for(const [u,v] of art[o.k].pl){const c=Math.cos(o.r*rad),q=Math.sin(o.r*rad),x=o.x+u*c-v*q,y=o.y+u*q+v*c,h=R.hitSeg(x,y,-.15);if(h&&S.D.segs.get(h.id).wide)console.log('building on street',o.id,o.k,x|0,y|0,h.id)}
   console.log('big streets: moved',mv,'dropped',drop.size,'signs',n0);
 }
+// ---------- Capitan Avenue, the largest road: three lanes each way, the left one for turning only
+if(!m.segs.some(s=>s.n==='Capitan Avenue'&&s.f===3)){
+  const av=m.segs.filter(s=>s.n==='Capitan Avenue'); for(const s of av)Object.assign(s,{f:3,b:3,lw:3.2,med:2,swF:2.4,swB:2.4}); for(const n of m.nodes)S.put('nodes',n); for(const s of m.segs)S.put('segs',s); R.update(); let mv=0; const rad=Math.PI/180;
+  for(const o of m.objs){ if(/^[chv]/.test(o.k)||o.k==='p17')continue; for(const s of av){const g=R.geo(s.id),q=R.project(s.id,o.x,o.y),a=Math.abs(q.o); if(a>12.9||q.d<=0||q.d>=g.m.L)continue; const w=a<9.8?(/^g|p84/.test(o.k)?11.6:11.1):Math.max(a,12.1); if(w>a+.05){const c=R.along(g.m,q.d),k=Math.sign(q.o)||1;o.x=+(c.x-c.uy*w*k).toFixed(2);o.y=+(c.y+c.ux*w*k).toFixed(2);mv++}break} }
+  m.objs=m.objs.filter(o=>o.k!=='p17'); let n0=0; for(const n of S.D.nodes.values()){const j=R.joint(n.id); if(!j||j.kind!=='cross'||j.ctl!=='signals')continue; for(const a of j.A){ if(!(a.e==='a'?a.s.b:a.s.f))continue; const g=R.geo(a.id),t=a.e==='a'?g.s0:g.s1,q=R.along(g.m,t),k=a.e==='b'?1:-1,w=(k>0?g.R(t)+a.s.swF:-(g.L(t)-a.s.swB))-(a.s.swF?a.s.swF-.5:-.6); m.objs.push({id:'t'+n0++,k:'p17',x:+(q.x-q.uy*w*k).toFixed(2),y:+(q.y+q.ux*w*k).toFixed(2),r:+((Math.atan2(-q.uy*k,q.ux*k)/rad+360+180)%360).toFixed(1),sig:n.id,arm:a.id+':'+a.e})} }
+  console.log('avenue: moved',mv,'signals',n0) }
 fs.writeFileSync(d+'../map.json',JSON.stringify(m)); console.log(m.objs.length)

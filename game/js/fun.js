@@ -66,7 +66,7 @@ export const GOALS=[
  {id:'hoops',t:'Score 5 baskets',s:'There are hoops around town.',ok:()=>(G.stats.hoops||0)>=5,xp:30,m:40},
  {id:'spin',t:'Spin a car half around in the air',s:'Steer hard while you fly.',ok:()=>(F().best.spin||0)>=180,at:()=>near(ramps,40),xp:40,m:80},
  {id:'finds6',t:'Find 6 kinds of treasure',s:'Try the beach, the parks and the farm.',ok:()=>Object.keys(F().finds).length>=6,xp:45,m:120},
- {id:'home',t:'Buy your first real home',s:'Look at ValueMart on your phone, or for homes with a sign.',ok:()=>G.homes.length>1,go:()=>U.phone('mart','homes'),xp:120,m:500},
+ {id:'home',t:'Buy your first real home',s:'Look at Super Marketplace on your phone, or for homes with a sign.',ok:()=>G.homes.length>1,go:()=>U.phone('mart','homes'),xp:120,m:500},
  {id:'ducks20',t:'Find 20 rubber ducks',s:'Look behind things and along the water.',ok:()=>F().ducks.length>=20,xp:90,m:300},
  {id:'biz',t:'Buy a business',s:'Then it earns money every day.',ok:()=>G.biz.length>0,go:()=>U.phone('mart','biz'),xp:200,m:2000},
  {id:'all',t:'Find all 40 rubber ducks',s:'The last one is The Golden One.',ok:()=>F().ducks.length>=ducks.length,xp:300,m:5000}];
