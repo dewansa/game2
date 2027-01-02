@@ -15,13 +15,13 @@ export const VEHICLES = {
   v09: V('gt', { pitch: 1.0, cut: 8000, gain: 1.15, red: 7500 }), v10: V('super', { pitch: 1.12, cut: 7000, gain: 1.1, red: 7500 }),
   v11: V('v8_classic', { pitch: 1.05, cut: 5200, red: 5800 }), v12: V('v8_classic', { pitch: .92, cut: 5600, gain: 1.1, red: 5500, gears: 4 }),
   v13: V('v8_modern', { pitch: .88, cut: 5600, gain: 1.05, red: 6000, gears: 8 }), v14: V('v8_classic', { pitch: 1.0, cut: 5000, red: 5500, gears: 4 }),
-  v15: V('v8_modern', { pitch: .98, cut: 2300, gain: .7, gears: 4 }), v16: V('smooth', { cut: 2600, gain: .75, red: 6000 }),
-  v17: V('car4', { pitch: 1.05, cut: 2700, gain: .7, red: 6000, gears: 6 }), v18: V('pickup_old', { pitch: .93, cut: 2600, gain: .85, red: 4200, gears: 3 }),
-  v19: V('v8_classic', { pitch: .8, cut: 1900, gain: .75, red: 4200, gears: 3 }), v20: V('car4_old', { cut: 2800, gain: .85, red: 5000, gears: 3 }),
+  v15: V('v8_modern', { pitch: .98, cut: 2300, gain: .7, gears: 4 }), v16: V('smooth', { cut: 2600, gain: .75, red: 6000, gears: 4, auto: 1 }),
+  v17: V('car4', { pitch: .97, cut: 2700, gain: .7, red: 6000, gears: 6, auto: 1 }), v18: V('pickup_old', { pitch: .93, cut: 2600, gain: .85, red: 4200, gears: 3 }),
+  v19: V('v8_classic', { pitch: .8, cut: 1900, gain: .75, red: 4200, gears: 3 }), v20: V('car4_80s', { cut: 2300, gain: .85, red: 4800, gears: 3, auto: 1 }),
   v21: V('smooth', { pitch: .72, cut: 1300, gain: .5, red: 5800, gears: 8 }), v22: V('v8_modern', { pitch: .84, cut: 7000, gain: 1.2, red: 6200, gears: 8 }),
-  v23: V('smooth', { pitch: 1.05, cut: 3000, gain: .8, red: 6200 }), v24: V('car4', { pitch: 1.1, cut: 3200, gain: .75, red: 6300, gears: 6 }),
-  v25: V('car4_old', { pitch: 1.07, cut: 3200, gain: .9, red: 5200, gears: 4 }), v26: V('smooth', { pitch: .75, cut: 1500, gain: .55, red: 6000, gears: 8 }),
-  v28: V('v8_modern', { pitch: .9, cut: 2100, gain: .75, gears: 4 }), v29: V('car4', { pitch: 1.18, cut: 3000, gain: .75, red: 6200, gears: 6 }),
+  v23: V('smooth', { pitch: 1.03, cut: 3000, gain: .8, red: 6200, gears: 4, auto: 1 }), v24: V('car4', { pitch: 1, cut: 3200, gain: .75, red: 6300, gears: 6, auto: 1 }),
+  v25: V('car4_80s', { pitch: 1.02, cut: 2500, gain: .88, red: 4900, gears: 3, auto: 1 }), v26: V('smooth', { pitch: .75, cut: 1500, gain: .55, red: 6000, gears: 8 }),
+  v28: V('v8_modern', { pitch: .9, cut: 2100, gain: .75, gears: 4 }), v29: V('car4', { pitch: 1.08, cut: 3000, gain: .75, red: 6200, gears: 6, auto: 1 }),
   v30: V('smooth', { pitch: .85, cut: 1800, gain: .6, red: 6200, gears: 8 }), v31: V('pickup_old', { pitch: 1.02, cut: 2700, gain: .9, red: 4600, gears: 4 }),
   v32: V('v8_classic', { pitch: .9, cut: 2600, gain: .85, red: 4800, gears: 4 }), v33: V('pickup_old', { pitch: .97, cut: 2400, gain: .85, red: 4400, gears: 4 }),
   v34: V('pickup_old', { pitch: 1.0, cut: 2100, gain: .8, red: 4400, gears: 4 }), v35: V('van', { cut: 3000, gain: .85, red: 4000, gears: 6 }),
@@ -34,7 +34,8 @@ export const VEHICLES = {
   v54: V('diesel_pickup', { pitch: .84, cut: 3000, gain: 1.05, red: 2700, gears: 5 }), v55: V('bus', { cut: 3000, red: 2300, gears: 6 }),
   v56: V('bus', { pitch: 1.07, cut: 2000, gain: .85, red: 2200, gears: 8 }), v57: V('diesel_pickup', { pitch: 1.06, cut: 3000, gain: .9, red: 3300, gears: 4 }),
   v58: V('van', { pitch: .97, cut: 3000, gain: .85, red: 4000, gears: 6 }), v59: V('semi', { pitch: .95, cut: 3200, gain: 1.2, red: 2100, gears: 6 }),
-  v61: V('v8_classic', { pitch: .74, cut: 7000, gain: 1.3, red: 5200, gears: 3 }), v62: V('car4_old', { pitch: 1.75, cut: 5200, gain: .65, red: 7000, gears: 2 }), v63: V('van', { pitch: 1.05, cut: 2600, gain: .75, red: 3800, gears: 4 }),
+  v61: V('v8_classic', { pitch: .74, cut: 7000, gain: 1.3, red: 5200, gears: 3 }), v62: V('car4_old', { pitch: 1.75, cut: 5200, gain: .65, red: 7000, gears: 2 }), v64: V('super', { pitch: .96, cut: 9500, gain: 1.15, red: 8200, gears: 7 }), v65: V('super', { pitch: 1.1, cut: 8000, gain: 1, red: 8200, gears: 7 }),
+  v66: V('gt', { pitch: 1.0, cut: 9000, gain: 1.1, red: 8400, gears: 7 }), v67: V('v8_modern', { pitch: .95, cut: 1700, gain: .65, gears: 6 }), v68: V('v8_modern', { pitch: .92, cut: 2000, gain: .7, gears: 8 }), v63: V('van', { pitch: 1.05, cut: 2600, gain: .75, red: 3800, gears: 4 }),
   b01: V('boat', { pitch: 1.35, cut: 4200, gain: .8, red: 3900, boat: 1 }), b02: V('boat', { pitch: 1.6, cut: 5600, gain: .95, red: 4300, boat: 1 }),
   b03: V('boat', { pitch: .85, cut: 2600, gain: .8, red: 2700, boat: 1 }), b04: V('boat', { pitch: 1.05, cut: 2700, gain: .7, red: 2700, boat: 1 }),
   b05: V('boat', { pitch: 1.12, cut: 4000, red: 3400, boat: 1 }), b06: V('v8_classic', { pitch: .9, cut: 4200, gain: 1.05, red: 4600, boat: 1 }),
@@ -242,15 +243,15 @@ class Engine {
     if (o.rpm) to = o.rpm;
     else if (p.boat) to = idle + (p.red - idle) * clamp(v / 22 * .6 + this.th * .4, 0, 1);
     else { // automatic gears: each one covers a wider range of speeds
-      const top = p.red < 3600 ? 32 : p.red > 6500 ? 78 : 55, up = g => top * Math.pow(g / p.gears, 1.25), at = .5 + .38 * this.th; this.sh -= dt;
+      const top = p.red < 3600 ? 32 : p.red > 6500 ? 78 : 55, up = g => top * Math.pow(g / p.gears, 1.25), at = (p.auto ? .42 : .5) + (p.auto ? .42 : .38) * this.th; this.sh -= dt; // auto: an old automatic gearbox, which slips a little and shifts softly
       if (this.sh <= 0) { if (this.gear < p.gears && v > up(this.gear) * at) { this.gear++; this.sh = .45; } else if (this.gear > 1 && v < up(this.gear - 1) * at * .72) { this.gear--; this.sh = .4; } }
-      to = Math.max(idle * (1 + this.th * .5), p.red * clamp(v / up(this.gear), 0, 1.02)); if (o.slip > .4 && this.th > .5) to = Math.max(to, p.red * .7);
+      to = Math.max(idle * (1 + this.th * .5), p.red * clamp(v / up(this.gear), 0, 1.02)); if (p.auto) to = Math.max(to, idle + this.th * 1250); if (o.slip > .4 && this.th > .5) to = Math.max(to, p.red * .7);
     }
-    this.rpm = smooth(this.rpm, o.on ? to : idle * .4, dt, to > this.rpm ? .16 : .22);
+    this.rpm = smooth(this.rpm, o.on ? to : idle * .4, dt, to > this.rpm ? (p.auto ? .3 : .16) : p.auto ? .38 : .22);
     if (!near) { if (this.n) this._free(); return; } if (!this.n) { this._make(); return; }
-    const n = this.n, t = a.ctx.currentTime, pl = o.mine ? { g: 1, d: 0, pan: 0 } : a._place(o.x, o.y, 26), inside = a.l.indoors ? .3 : a.l.inVehicle && !o.mine ? .55 : 1;
+    const n = this.n, t = a.ctx.currentTime, pl = o.mine ? { g: 1, d: 0, pan: 0 } : a._place(o.x, o.y, o.r || 26), inside = a.l.indoors ? .3 : a.l.inVehicle && !o.mine ? .55 : 1;
     n.mix.g.gain.setTargetAtTime(pl.g * inside, t, .06); n.mix.p?.pan.setTargetAtTime(pl.pan, t, .06);
-    const wob = 1 + Math.sin(a.now * 7.3 + this.th * 3) * .004, r = this.rpm * wob, k = clamp((this.rpm - idle) / (p.red - idle), 0, 1), loud = (o.on ? 1 : 0) * p.gain * (.24 + .3 * k + .34 * this.th) * (o.mine ? .62 : .85);
+    const wob = 1 + Math.sin(a.now * 7.3 + this.th * 3) * .004, r = this.rpm * wob, k = clamp((this.rpm - idle) / (p.red - idle), 0, 1), loud = (o.on ? 1 : 0) * p.gain * (.24 + .3 * k + .34 * this.th) * (o.mine ? .62 : .85 * (o.vol ?? 1));
     const L = n.lay; for (let i = 0; i < L.length; i++) { // blend the two recordings closest to this engine speed
       const lo = L[i - 1]?.rpm, hi = L[i + 1]?.rpm, q = L[i].rpm, R = Math.log(r); let w = 1;
       if (lo && r < q) w = clamp((R - Math.log(lo)) / (Math.log(q) - Math.log(lo)), 0, 1); if (hi && r > q) w = clamp(1 - (R - Math.log(q)) / (Math.log(hi) - Math.log(q)), 0, 1);

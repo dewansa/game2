@@ -1440,6 +1440,32 @@
 0.15,
 14.45
 ]
+},
+"launch.diesel": {
+"files": [
+"sfx/launch_diesel_1.mp3",
+"sfx/launch_diesel_2.mp3"
+],
+"vol": 0.95,
+"r": 16,
+"loop": null
+},
+"launch.super": {
+"files": [
+"sfx/launch_super_1.mp3",
+"sfx/launch_super_2.mp3"
+],
+"vol": 0.95,
+"r": 26,
+"loop": null
+},
+"launch.muscle": {
+"files": [
+"sfx/launch_muscle_1.mp3"
+],
+"vol": 0.9,
+"r": 20,
+"loop": null
 }
 },
 "engines": {
@@ -1513,6 +1539,14 @@
 0.15,
 3.40927
 ]
+},
+{
+"file": "sfx/engine_smooth_2.mp3",
+"rpm": 4350,
+"loop": [
+0.15,
+1.63363
+]
 }
 ],
 "car4_old": [
@@ -1549,6 +1583,14 @@
 0.15,
 5.33141
 ]
+},
+{
+"file": "sfx/engine_smooth_2.mp3",
+"rpm": 4350,
+"loop": [
+0.15,
+1.63363
+]
 }
 ],
 "gt": [
@@ -1566,6 +1608,14 @@
 "loop": [
 0.15,
 2.78596
+]
+},
+{
+"file": "sfx/engine_gt_2.mp3",
+"rpm": 6200,
+"loop": [
+0.15,
+2.05141
 ]
 }
 ],
@@ -1692,6 +1742,32 @@
 "loop": [
 0.15,
 8.75063
+]
+}
+],
+"car4_80s": [
+{
+"file": "sfx/engine_car4_80s_0.mp3",
+"rpm": 1110,
+"loop": [
+0.15,
+4.20195
+]
+},
+{
+"file": "sfx/engine_car4_80s_1.mp3",
+"rpm": 1860,
+"loop": [
+0.15,
+1.82714
+]
+},
+{
+"file": "sfx/engine_car4_80s_2.mp3",
+"rpm": 3240,
+"loop": [
+0.15,
+1.5841
 ]
 }
 ]
